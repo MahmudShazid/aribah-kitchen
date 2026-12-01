@@ -836,8 +836,8 @@
             hintEl.style.opacity = '1';
 
             if (selectedMode === 'catcher') {
-                player.width = 62; // Tighter skill hitbox
-                player.height = 26;
+                player.width = 58; // Tighter pan hitbox for sharper reflex challenge
+                player.height = 28;
                 player.x = canvasWidth / 2;
                 player.targetX = canvasWidth / 2;
                 player.y = canvasHeight - 62;
@@ -935,10 +935,10 @@
         });
         window.addEventListener('keyup', (e) => { keys[e.code] = false; });
 
-        // --- 6. HARDCORE DIFFICULTY & SPAWNING LOGIC ---
+        // --- 6. BALANCED DIFFICULTY & SPAWNING LOGIC ---
         function updateDifficulty() {
-            // Accelerates every 25 points instead of 40 so 200 & 300 are genuinely elite scores
-            const newLevel = 1 + Math.floor(gameState.score / 25);
+            // Accelerates every 30 points for faster escalation
+            const newLevel = 1 + Math.floor(gameState.score / 30);
             if (newLevel > gameState.difficultyLevel) {
                 gameState.difficultyLevel = newLevel;
                 addFloatingText(canvasWidth / 2, canvasHeight * 0.35, `SPEED UP! LVL ${newLevel}`, '#FF7043', 20);
@@ -959,17 +959,17 @@
             const lvl = gameState.difficultyLevel;
 
             if (selectedMode === 'catcher') {
-                // High hazard ratio: starts at 38% and climbs up to 54%
-                const hazardChance = Math.min(0.38 + (lvl - 1) * 0.03, 0.54);
+                // Challenging hazard ratio: starts at 38% and climbs up to 55%
+                const hazardChance = Math.min(0.38 + (lvl - 1) * 0.038, 0.55);
                 const isHazard = Math.random() < hazardChance;
-                const margin = 32;
+                const margin = 38;
                 const spawnX = margin + Math.random() * (canvasWidth - margin * 2);
 
-                // Faster initial fall speed & steeper scaling
-                const baseSpeed = 295 + (lvl - 1) * 44 + Math.random() * 75;
-                // Zig-zag / curved fall starts right from Level 1 (stronger in higher levels)
-                const swayAmp = Math.random() < 0.6 ? (24 + lvl * 9) : 0;
-                const swayFreq = 2.8 + Math.random() * 2.2;
+                // Faster fall speed with stronger level acceleration
+                const baseSpeed = 320 + (lvl - 1) * 44 + Math.random() * 65;
+                // Zigzag sway right from Level 1
+                const swayAmp = Math.random() < 0.65 ? (22 + lvl * 8) : 0;
+                const swayFreq = 2.8 + Math.random() * 1.8;
 
                 if (isHazard) {
                     const haz = HAZARD_CATALOG[Math.floor(Math.random() * HAZARD_CATALOG.length)];
@@ -979,14 +979,14 @@
                         emoji: haz.emoji,
                         x: spawnX,
                         baseX: spawnX,
-                        y: -30,
-                        radius: 19,
+                        y: -34,
+                        radius: 22,
                         vy: baseSpeed * 1.12,
                         swayAmp: swayAmp * 0.85,
                         swayFreq,
                         phase: Math.random() * Math.PI * 2,
                         rotation: 0,
-                        rotSpeed: (Math.random() - 0.5) * 7
+                        rotSpeed: (Math.random() - 0.5) * 4.8
                     });
                 } else {
                     const food = pickWeightedFood();
@@ -996,20 +996,20 @@
                         emoji: food.emoji,
                         x: spawnX,
                         baseX: spawnX,
-                        y: -30,
-                        radius: 20,
+                        y: -34,
+                        radius: 24,
                         vy: baseSpeed,
                         swayAmp,
                         swayFreq,
                         phase: Math.random() * Math.PI * 2,
                         rotation: 0,
-                        rotSpeed: (Math.random() - 0.5) * 3.5
+                        rotSpeed: (Math.random() - 0.5) * 2.5
                     });
 
-                    // Tricky Bait Pattern: 48% chance to drop a hazard right alongside high-value Biryani/Set Menu!
-                    if ((food.id === 'biryani' || food.id === 'setmenu') && Math.random() < 0.48) {
-                        const offsetDir = spawnX > canvasWidth / 2 ? -58 : 58;
-                        const baitX = Math.max(26, Math.min(canvasWidth - 26, spawnX + offsetDir));
+                    // Paired bait hazard near high-value dishes right from Level 1
+                    if ((food.id === 'biryani' || food.id === 'setmenu') && Math.random() < 0.65) {
+                        const offsetDir = spawnX > canvasWidth / 2 ? -66 : 66;
+                        const baitX = Math.max(30, Math.min(canvasWidth - 30, spawnX + offsetDir));
                         const haz = HAZARD_CATALOG[Math.floor(Math.random() * HAZARD_CATALOG.length)];
                         gameState.entities.push({
                             type: 'hazard',
@@ -1018,13 +1018,13 @@
                             x: baitX,
                             baseX: baitX,
                             y: -48,
-                            radius: 18,
-                            vy: baseSpeed * 1.05,
+                            radius: 21,
+                            vy: baseSpeed * 1.06,
                             swayAmp: 0,
                             swayFreq: 0,
                             phase: 0,
                             rotation: 0,
-                            rotSpeed: 5
+                            rotSpeed: 3.5
                         });
                     }
                 }
@@ -1062,9 +1062,9 @@
                             type: 'food',
                             foodData: food,
                             emoji: food.emoji,
-                            x: canvasWidth + 32,
+                            x: canvasWidth + 30,
                             y: foodY,
-                            radius: 18,
+                            radius: 19,
                             vx: -runSpeed
                         });
                     }
@@ -1133,12 +1133,12 @@
                 player.invulnerableTimer -= dt;
             }
 
-            // Tighter spawn intervals
+            // Faster spawn rhythm so multiple items fall simultaneously
             gameState.spawnTimer -= dt;
             if (gameState.spawnTimer <= 0) {
                 spawnEntity();
-                const minInterval = selectedMode === 'catcher' ? 0.28 : 0.58;
-                const baseInterval = selectedMode === 'catcher' ? 0.68 : 1.05;
+                const minInterval = selectedMode === 'catcher' ? 0.34 : 0.55;
+                const baseInterval = selectedMode === 'catcher' ? 0.72 : 0.98;
                 gameState.spawnTimer = Math.max(minInterval, baseInterval - (gameState.difficultyLevel - 1) * 0.065);
             }
 
@@ -1407,25 +1407,34 @@
                 ctx.setLineDash([]);
             }
 
-            // Draw Entities (Foods & Hazards)
+            // Draw Entities (Foods & Hazards with High-Contrast Badge Backing)
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
             gameState.entities.forEach(ent => {
                 ctx.save();
                 ctx.translate(ent.x, ent.y);
-                if (ent.rotation) ctx.rotate(ent.rotation);
 
-                // Subtle Glow behind Food Items
+                // Crisp circular badge behind emoji so icons pop clearly against dark background
+                const badgeRadius = ent.type === 'food' ? 25 : 23;
+                ctx.beginPath();
+                ctx.arc(0, 0, badgeRadius, 0, Math.PI * 2);
                 if (ent.type === 'food') {
-                    ctx.shadowColor = ent.foodData.color;
-                    ctx.shadowBlur = 14;
+                    ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+                    ctx.fill();
+                    ctx.lineWidth = 3;
+                    ctx.strokeStyle = ent.foodData.color;
+                    ctx.stroke();
                 } else {
-                    ctx.shadowColor = '#EF4444';
-                    ctx.shadowBlur = 12;
+                    ctx.fillStyle = 'rgba(239, 68, 68, 0.28)';
+                    ctx.fill();
+                    ctx.lineWidth = 2.5;
+                    ctx.strokeStyle = '#EF4444';
+                    ctx.stroke();
                 }
 
-                ctx.font = '34px Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif';
-                ctx.fillText(ent.emoji, 0, 0);
+                if (ent.rotation) ctx.rotate(ent.rotation);
+                ctx.font = '36px Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif';
+                ctx.fillText(ent.emoji, 0, 2);
                 ctx.restore();
             });
 
