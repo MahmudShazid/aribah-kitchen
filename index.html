@@ -1,0 +1,1761 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Aribah's Kitchen Rush - খেলুন আর জিতুন ডিসকাউন্ট!</title>
+    <!-- Tailwind CSS for clean responsive layout -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Hind Siliguri for Bengali & Poppins/Pacifico for Branding -->
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Pacifico&family=Poppins:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --brand-plum-top: #4A154B;
+            --brand-plum-bottom: #240B36;
+            --brand-gold: #F5A623;
+            --brand-gold-light: #FFD166;
+            --brand-fire: #FF5722;
+            --brand-red: #E63946;
+        }
+
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: manipulation;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Hind Siliguri', 'Poppins', sans-serif;
+            background: linear-gradient(160deg, var(--brand-plum-top) 0%, #340F3D 50%, var(--brand-plum-bottom) 100%);
+            color: #FFFFFF;
+            min-height: 100dvh;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .font-script {
+            font-family: 'Pacifico', cursive;
+        }
+
+        .font-display {
+            font-family: 'Poppins', 'Hind Siliguri', sans-serif;
+        }
+
+        /* Custom Glowing Buttons */
+        .btn-gold {
+            background: linear-gradient(135deg, #FFD166 0%, #F5A623 60%, #E08E0B 100%);
+            color: #240B36;
+            box-shadow: 0 6px 20px rgba(245, 166, 35, 0.45), inset 0 2px 2px rgba(255, 255, 255, 0.6);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .btn-gold:active {
+            transform: scale(0.96);
+            box-shadow: 0 2px 10px rgba(245, 166, 35, 0.4);
+        }
+
+        .btn-fire {
+            background: linear-gradient(135deg, #FF7043 0%, #FF5722 55%, #D84315 100%);
+            color: #FFFFFF;
+            box-shadow: 0 6px 20px rgba(255, 87, 34, 0.45), inset 0 2px 2px rgba(255, 255, 255, 0.35);
+            transition: transform 0.15s ease;
+        }
+
+        .btn-fire:active {
+            transform: scale(0.96);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 209, 102, 0.25);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        .mode-card {
+            background: rgba(36, 11, 54, 0.7);
+            border: 2px solid rgba(245, 166, 35, 0.25);
+            transition: all 0.2s ease;
+        }
+
+        .mode-card.active {
+            background: linear-gradient(145deg, rgba(245, 166, 35, 0.25), rgba(255, 87, 34, 0.2));
+            border-color: #FFD166;
+            box-shadow: 0 0 18px rgba(245, 166, 35, 0.35);
+            transform: translateY(-2px);
+        }
+
+        /* Animated Flame Pulse */
+        @keyframes flameFlicker {
+            0%, 100% { transform: scale(1) rotate(-1deg); }
+            50% { transform: scale(1.04) rotate(1.5deg); }
+        }
+        .logo-flame {
+            transform-origin: center bottom;
+            animation: flameFlicker 1.8s infinite ease-in-out;
+        }
+
+        /* Screen Shake Effect */
+        @keyframes shake {
+            0%, 100% { transform: translate(0, 0); }
+            20% { transform: translate(-7px, 4px); }
+            40% { transform: translate(7px, -4px); }
+            60% { transform: translate(-5px, -3px); }
+            80% { transform: translate(5px, 3px); }
+        }
+        .shake-screen {
+            animation: shake 0.35s cubic-bezier(.36,.07,.19,.97) both;
+        }
+
+        /* Coupon Ticket Cutout Effect */
+        .coupon-ticket {
+            position: relative;
+            background: linear-gradient(135deg, #3B0D42 0%, #1F072E 100%);
+            border: 2px dashed #FFD166;
+        }
+        .coupon-ticket::before, .coupon-ticket::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 24px;
+            height: 24px;
+            background: #240B36;
+            border-radius: 50%;
+            transform: translateY(-50%);
+            border: 2px solid #FFD166;
+        }
+        .coupon-ticket::before { left: -14px; }
+        .coupon-ticket::after { right: -14px; }
+
+        /* Canvas container */
+        #game-canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            touch-action: none;
+        }
+
+        /* Custom Scrollbar for small screens */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-thumb { background: #F5A623; border-radius: 4px; }
+    </style>
+</head>
+<body class="p-2 sm:p-4">
+
+    <!-- Main Mobile-First App Shell -->
+    <div id="app-shell" class="relative w-full max-w-md mx-auto rounded-3xl overflow-hidden shadow-2xl border border-amber-400/30 bg-[#240B36]/90 flex flex-col" style="height: min(94dvh, 780px);">
+
+        <!-- ==================== SCREEN 1: HOME / BRANDING & MODE SELECT ==================== -->
+        <div id="screen-start" class="flex-1 flex flex-col justify-between p-4 overflow-y-auto space-y-3">
+            <!-- Top Bar: Location & Sound Toggle -->
+            <div class="flex items-center justify-between">
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-semibold text-amber-200">
+                    <span>📍 Farmgate & Nakhalpara</span>
+                </div>
+                <button id="sound-toggle" class="p-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-amber-300 cursor-pointer" title="Toggle Sound">
+                    <svg id="icon-sound-on" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
+                    </svg>
+                    <svg id="icon-sound-off" class="w-4 h-4 hidden text-red-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Custom Recreated Aribah's Kitchen Brand SVG Logo (Tap 5x for Owner/Demo Panel) -->
+            <div class="flex flex-col items-center text-center mt-1">
+                <div id="brand-logo-trigger" onclick="handleLogoTap()" class="cursor-pointer active:scale-95 transition" title="Aribah's Kitchen">
+                    <svg class="w-36 h-28 drop-shadow-lg" viewBox="0 0 260 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- 3-Tone Flame Rising Behind Pan -->
+                        <g class="logo-flame">
+                            <path d="M98 102C72 86 74 52 96 26C94 44 104 52 110 42C116 32 118 14 126 8C124 28 138 38 144 26C152 44 166 64 152 94C144 108 116 112 98 102Z" fill="#FF5722"/>
+                            <path d="M104 102C86 88 88 64 104 46C104 58 112 64 118 54C124 44 128 34 132 30C132 46 142 54 146 46C150 62 154 82 142 98C132 108 114 108 104 102Z" fill="#FF8F00"/>
+                            <path d="M110 100C98 90 100 74 112 62C114 72 120 74 124 66C130 58 134 68 136 78C138 90 128 102 110 100Z" fill="#FFD166"/>
+                        </g>
+                        <!-- Tilted Golden-Orange Frying Pan -->
+                        <g transform="rotate(-14 130 98)">
+                            <!-- Pan Handle -->
+                            <rect x="164" y="84" width="54" height="13" rx="6.5" fill="#F5A623" stroke="#C47808" stroke-width="2"/>
+                            <circle cx="208" cy="90.5" r="3" fill="#4A154B"/>
+                            <!-- Pan Outer Bowl -->
+                            <path d="M78 88H168C168 115 148 130 123 130C98 130 78 115 78 88Z" fill="#F5A623" stroke="#C47808" stroke-width="2.5"/>
+                            <!-- Pan Inner Rim -->
+                            <ellipse cx="123" cy="88" rx="45" ry="12" fill="#8D4E09" stroke="#FFD166" stroke-width="2.5"/>
+                            <!-- White Sizzling Milk/Sauce Splash Inside Pan -->
+                            <path d="M88 86C84 72 86 58 94 54C96 66 102 74 112 80C122 86 138 86 150 82C154 76 156 68 160 66C162 76 158 88 148 92C132 98 102 96 88 86Z" fill="#FFFFFF"/>
+                        </g>
+                        <!-- Brand Script "Aribah's" -->
+                        <text x="130" y="162" text-anchor="middle" fill="#FFFFFF" font-family="'Pacifico', cursive" font-size="38" style="filter: drop-shadow(0px 3px 4px rgba(0,0,0,0.6));">Aribah’s</text>
+                        <!-- Brand Bold "KITCHEN" -->
+                        <text x="130" y="188" text-anchor="middle" fill="#F5A623" font-family="'Poppins', sans-serif" font-weight="800" font-size="19" letter-spacing="6">KITCHEN</text>
+                    </svg>
+                </div>
+
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-bold mt-1">
+                    <span>🔥 দিনে ১ বার খেলুন • জিতুন স্পেশাল ডিসকাউন্ট!</span>
+                </div>
+            </div>
+
+            <!-- Updated Discount Tier Cards (5%, 10%, 15%) -->
+            <div class="glass-card rounded-2xl p-3">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-amber-300">🏆 ডিসকাউন্ট টার্গেট (Reward Tiers)</span>
+                    <span class="text-[11px] text-white/70">Dine-in & Delivery</span>
+                </div>
+                <div class="grid grid-cols-3 gap-2 text-center">
+                    <div class="rounded-xl bg-white/5 border border-amber-400/30 p-2">
+                        <div class="text-xs text-amber-200 font-semibold">১০০–১৯৯ পয়েন্ট</div>
+                        <div class="text-lg font-black text-amber-400 font-display leading-tight">5% OFF</div>
+                    </div>
+                    <div class="rounded-xl bg-white/10 border border-orange-400/50 p-2 relative overflow-hidden">
+                        <div class="text-xs text-orange-200 font-semibold">২০০–২৯৯ পয়েন্ট</div>
+                        <div class="text-lg font-black text-orange-400 font-display leading-tight">10% OFF</div>
+                    </div>
+                    <div class="rounded-xl bg-gradient-to-b from-amber-500/25 to-red-500/25 border border-yellow-300/70 p-2 shadow-inner">
+                        <div class="text-xs text-yellow-200 font-semibold">৩০০+ পয়েন্ট</div>
+                        <div class="text-lg font-black text-yellow-300 font-display leading-tight">15% OFF</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dual Mode Selector (Shown when unlocked) -->
+            <div id="home-active-controls" class="space-y-3">
+                <div>
+                    <p class="text-xs font-bold text-amber-200/90 mb-2 text-center">আপনার পছন্দের গেম মোড সিলেক্ট করুন (Hard Mode):</p>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <!-- Mode 1: Food Catcher -->
+                        <button id="select-mode-catcher" onclick="selectGameMode('catcher')" class="mode-card active rounded-2xl p-3 text-left flex flex-col justify-between cursor-pointer">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-2xl">🍳</span>
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-400 text-purple-950">CHEF MODE</span>
+                            </div>
+                            <div class="font-display font-bold text-sm text-white">Catch & Sizzle</div>
+                            <p class="text-[11px] text-white/75 leading-snug mt-0.5">দ্রুত পড়া খাবার ধরুন! বোমা (-২❤️) ও ছুরি থেকে সাবধান।</p>
+                        </button>
+
+                        <!-- Mode 2: Kitchen Runner -->
+                        <button id="select-mode-runner" onclick="selectGameMode('runner')" class="mode-card rounded-2xl p-3 text-left flex flex-col justify-between cursor-pointer">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-2xl">🛵</span>
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-orange-500 text-white">RIDER MODE</span>
+                            </div>
+                            <div class="font-display font-bold text-sm text-white">Farmgate Rush</div>
+                            <p class="text-[11px] text-white/75 leading-snug mt-0.5">সিঙ্গেল ও ডাবল জাম্প দিয়ে বাধা পেরিয়ে খাবার সংগ্রহ করুন!</p>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Point Guide Mini Legend -->
+                <div class="flex items-center justify-around bg-black/30 rounded-xl py-2 px-2 text-[11px] border border-white/10">
+                    <span>🍔 +5</span>
+                    <span>🍕 +6</span>
+                    <span>🍲 +8</span>
+                    <span>🍱 +10</span>
+                    <span class="text-red-400 font-bold">💣 -2 ❤️</span>
+                </div>
+
+                <!-- Start Button -->
+                <button id="btn-start-game" onclick="startGame()" class="btn-gold w-full py-3.5 rounded-2xl font-display font-extrabold text-lg tracking-wide flex items-center justify-center gap-2 cursor-pointer">
+                    <span>গেম শুরু করুন</span>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- 24-Hour Cooldown Lock Panel (Shown if played within last 24h) -->
+            <div id="home-cooldown-box" class="hidden glass-card rounded-2xl p-4 text-center space-y-2.5 border-2 border-red-400/50">
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-500/20 border border-red-400/40 text-red-300 text-xs font-bold">
+                    <span>🔒 ২৪ ঘণ্টার লিমিট শেষ হয়েছে</span>
+                </div>
+                <p class="text-xs text-white/85 leading-relaxed">
+                    ফেয়ার-প্লে নীতির কারণে প্রতিটি মোবাইল থেকে ২৪ ঘণ্টায় মাত্র <strong>১ বার</strong> খেলার সুযোগ রয়েছে। পরবর্তী খেলার সময় বাকি:
+                </p>
+                <div class="bg-black/50 border border-amber-400/40 rounded-xl py-2.5 px-4">
+                    <div class="text-[10px] uppercase tracking-widest text-amber-300/80 font-bold">NEXT PLAY AVAILABLE IN</div>
+                    <div id="cooldown-countdown-text" class="text-3xl font-mono font-black text-amber-400 tracking-wider mt-0.5">23:59:59</div>
+                </div>
+                <div id="cooldown-last-summary" class="text-[11px] text-white/70 bg-white/5 rounded-lg py-1.5 px-2">
+                    গত খেলার স্কোর: 0 পয়েন্ট
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SCREEN 2: ACTIVE GAMEPLAY CANVAS ==================== -->
+        <div id="screen-game" class="hidden flex-1 relative flex flex-col overflow-hidden">
+            
+            <!-- Top HUD Overlay -->
+            <div class="absolute top-0 left-0 right-0 z-10 p-3 pointer-events-none flex flex-col gap-2">
+                <div class="flex items-center justify-between">
+                    <!-- Score & Combo -->
+                    <div class="bg-black/55 backdrop-blur-md border border-amber-400/40 rounded-2xl px-3.5 py-1.5 flex items-center gap-3">
+                        <div>
+                            <div class="text-[10px] uppercase tracking-wider text-amber-300 font-bold">SCORE</div>
+                            <div id="hud-score" class="text-2xl font-black font-display text-white leading-none">0</div>
+                        </div>
+                        <div id="hud-combo-badge" class="hidden px-2 py-0.5 rounded-lg bg-gradient-to-r from-orange-500 to-red-600 text-xs font-extrabold text-white animate-bounce">
+                            2x COMBO!
+                        </div>
+                    </div>
+
+                    <!-- Speed / Level Indicator -->
+                    <div class="bg-black/55 backdrop-blur-md border border-white/15 rounded-xl px-2.5 py-1 text-center">
+                        <div class="text-[9px] text-white/70 uppercase font-bold">SPEED</div>
+                        <div id="hud-level" class="text-xs font-extrabold text-amber-400">LVL 1</div>
+                    </div>
+
+                    <!-- Lives (3 Hearts) -->
+                    <div class="bg-black/55 backdrop-blur-md border border-red-400/30 rounded-2xl px-3 py-1.5 flex items-center gap-1" id="hud-lives">
+                        <span class="text-lg">❤️</span>
+                        <span class="text-lg">❤️</span>
+                        <span class="text-lg">❤️</span>
+                    </div>
+                </div>
+
+                <!-- Live Discount Milestone Progress Bar -->
+                <div class="bg-black/60 backdrop-blur-sm rounded-full p-1 border border-white/15">
+                    <div class="relative h-3.5 w-full bg-white/10 rounded-full overflow-hidden">
+                        <div id="hud-progress-bar" class="h-full bg-gradient-to-r from-amber-400 via-orange-500 to-red-500 transition-all duration-200 rounded-full" style="width: 0%;"></div>
+                        <div class="absolute top-0 bottom-0 left-[33.3%] w-0.5 bg-white/60"></div>
+                        <div class="absolute top-0 bottom-0 left-[66.6%] w-0.5 bg-white/60"></div>
+                    </div>
+                    <div class="flex justify-between text-[10px] font-bold px-1.5 mt-0.5">
+                        <span id="tier-label-0" class="text-white/60">0</span>
+                        <span id="tier-label-100" class="text-amber-300/80">100 (5%)</span>
+                        <span id="tier-label-200" class="text-orange-300/80">200 (10%)</span>
+                        <span id="tier-label-300" class="text-yellow-300/90">300 (15%)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive HTML5 Canvas -->
+            <div id="canvas-wrapper" class="flex-1 w-full h-full relative">
+                <canvas id="game-canvas"></canvas>
+                <div id="control-hint" class="absolute bottom-6 left-1/2 -translate-x-1/2 bg-black/75 border border-amber-400/50 text-amber-200 text-xs font-bold px-4 py-1.5 rounded-full whitespace-nowrap pointer-events-none transition-opacity duration-500">
+                    👈 আঙুল দিয়ে স্লাইড করে প্যান সরান 👉
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SCREEN 3: GAME OVER & SMS REWARD CLAIM ==================== -->
+        <div id="screen-gameover" class="hidden flex-1 flex flex-col justify-between p-4 overflow-y-auto space-y-3">
+            <!-- Score Summary Header -->
+            <div class="text-center space-y-1 pt-1">
+                <div id="result-emoji" class="text-4xl">🏆</div>
+                <h2 id="result-title" class="text-xl font-extrabold font-display text-white">অসাধারণ খেলেছেন!</h2>
+                <p id="result-subtitle" class="text-xs text-amber-200/85">আপনি Aribah's Kitchen-এর স্পেশাল ডিসকাউন্ট জিতেছেন</p>
+
+                <div class="inline-flex flex-col items-center bg-black/45 border border-amber-400/40 rounded-2xl px-6 py-2.5 mt-1">
+                    <span class="text-[10px] uppercase tracking-widest text-amber-300/80 font-bold">FINAL SCORE</span>
+                    <span id="final-score-display" class="text-4xl font-black font-display text-amber-400 leading-none mt-0.5">0</span>
+                    <span id="unlocked-tier-pill" class="mt-1 px-3.5 py-1 rounded-full text-xs font-extrabold bg-green-400 text-purple-950">🎉 5% DISCOUNT UNLOCKED!</span>
+                </div>
+            </div>
+
+            <!-- CASE A: WON DISCOUNT (>= 100 POINTS) - SMS-ONLY LEAD CAPTURE FORM -->
+            <div id="claim-form-box" class="hidden glass-card rounded-2xl p-4 space-y-3">
+                <div class="text-center">
+                    <div class="text-sm font-bold text-amber-300">🎉 অভিনন্দন! আপনি <span id="form-discount-text" class="underline">5% ডিসকাউন্ট</span> জিতেছেন!</div>
+                    <p class="text-[11px] text-amber-100/90 mt-1 bg-red-500/20 border border-red-400/40 rounded-lg p-2 leading-snug">
+                        ⚠️ <strong>ভুল নম্বর দিলে কুপন কোড পাবেন না!</strong> আপনার প্রদত্ত নম্বরে সরাসরি <strong>SMS</strong>-এর মাধ্যমে ইউনিক ডিসকাউন্ট কোড পাঠানো হবে।
+                    </p>
+                </div>
+
+                <div class="space-y-2.5">
+                    <div>
+                        <label class="block text-[11px] font-bold text-amber-200 mb-1">আপনার নাম (Customer Name) *</label>
+                        <input type="text" id="player-name" placeholder="যেমন: রাফসান আহমেদ" class="w-full px-3.5 py-2 rounded-xl bg-black/40 border border-amber-400/40 text-white text-sm focus:outline-none focus:border-amber-300">
+                    </div>
+
+                    <div>
+                        <label class="block text-[11px] font-bold text-amber-200 mb-1">সঠিক মোবাইল নম্বর (১১ ডিজিট) *</label>
+                        <input type="tel" id="player-phone" placeholder="017XXXXXXXX" maxlength="11" class="w-full px-3.5 py-2 rounded-xl bg-black/40 border border-amber-400/40 text-white text-sm focus:outline-none focus:border-amber-300">
+                    </div>
+
+                    <div>
+                        <label class="block text-[11px] font-bold text-amber-200 mb-1">অর্ডারের ধরন (Order Type)</label>
+                        <div class="grid grid-cols-2 gap-2">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="order-type" value="Dine-in (Farmgate / Nakhalpara)" checked class="peer hidden">
+                                <div class="text-center py-2 px-2 rounded-xl border border-white/20 bg-black/30 text-xs font-bold peer-checked:bg-amber-400 peer-checked:text-purple-950 peer-checked:border-amber-300 transition">
+                                    🍽️ Dine-in
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="order-type" value="Home Delivery" class="peer hidden">
+                                <div class="text-center py-2 px-2 rounded-xl border border-white/20 bg-black/30 text-xs font-bold peer-checked:bg-amber-400 peer-checked:text-purple-950 peer-checked:border-amber-300 transition">
+                                    🛵 Home Delivery
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <p id="form-error-msg" class="hidden text-xs text-red-400 font-semibold text-center"></p>
+
+                    <button id="btn-send-sms" onclick="dispatchSmsReward()" class="btn-gold w-full py-3 rounded-xl font-display font-extrabold text-sm uppercase tracking-wider cursor-pointer flex items-center justify-center gap-2">
+                        <span>📲 মোবাইলে SMS-এ কুপন পাঠান</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- CASE B: SMS SENT CONFIRMATION (NO COUPON CODE SHOWN ON SCREEN) -->
+            <div id="sms-sent-box" class="hidden space-y-2.5">
+                <div class="coupon-ticket rounded-2xl p-4 text-center shadow-2xl space-y-2">
+                    <div class="w-12 h-12 rounded-full bg-green-500/20 border-2 border-green-400 text-green-300 flex items-center justify-center mx-auto text-2xl">
+                        📩
+                    </div>
+                    <div class="text-base font-extrabold text-green-300">
+                        SMS Sent to <span id="sms-target-phone" class="underline font-mono text-amber-300">017XXXXXXXX</span>!
+                    </div>
+                    <p class="text-xs text-white/90 leading-relaxed">
+                        আপনার <strong><span id="sms-discount-badge" class="text-amber-300">5% OFF</span></strong> ইউনিক কুপন কোডটি সরাসরি আপনার মোবাইল ইনবক্সে পাঠানো হয়েছে।
+                    </p>
+                    <div class="bg-black/40 border border-white/15 rounded-xl p-2.5 text-[11px] text-amber-200/95 leading-snug">
+                        📌 <strong>ব্যবহারের নিয়ম:</strong> আপনার ফোনের মেসেজ ইনবক্স থেকে SMS-টি কাউন্টারে দেখান অথবা <strong>Aribah's Kitchen</strong>-এর ফেসবুক পেজে ইনবক্স করে অর্ডার করুন। (মেয়াদ: ২৪ ঘণ্টা)
+                    </div>
+
+                    <!-- Discreet Collapsible Demo SMS Preview for Pitching to Restaurant Owner -->
+                    <div class="pt-1">
+                        <button onclick="toggleSimulatedSmsPreview()" class="text-[10px] text-white/50 hover:text-amber-300 underline cursor-pointer">
+                            [Owner Demo: Simulated SMS Inbox Preview]
+                        </button>
+                        <div id="simulated-sms-preview" class="hidden mt-2 text-left bg-slate-900/95 border border-slate-700 rounded-xl p-2.5 text-[11px] font-mono text-green-300 shadow-inner">
+                            <div class="text-[9px] text-slate-400 mb-1">Sender: ARIBAH KTCHN • Just now</div>
+                            <div id="simulated-sms-body" class="leading-relaxed"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CASE C: DID NOT REACH 100 POINTS -->
+            <div id="try-again-box" class="hidden glass-card rounded-2xl p-4 text-center space-y-2">
+                <div class="text-sm font-bold text-amber-300">ইশ! আর মাত্র <span id="points-needed-text" class="text-white underline">২০</span> পয়েন্ট হলেই ৫% ডিসকাউন্ট পেতেন!</div>
+                <p class="text-xs text-white/80 leading-relaxed">
+                    আপনার আজকের গেম সেশনটি সম্পন্ন হয়েছে। প্রতিটি মোবাইল থেকে ২৪ ঘণ্টায় একবারই খেলার সুযোগ থাকে—আগামীকাল আবার চেষ্টা করুন!
+                </p>
+            </div>
+
+            <!-- Bottom Action Buttons (Locked to Home Menu after play due to 24h cooldown) -->
+            <div class="mt-auto pt-1">
+                <button onclick="backToMenu()" class="w-full py-3 rounded-xl bg-white/15 hover:bg-white/25 border border-amber-400/40 text-amber-200 font-bold text-sm cursor-pointer">
+                    🏠 হোম স্ক্রিনে ফিরে যান
+                </button>
+            </div>
+        </div>
+
+        <!-- ==================== OWNER / DEVELOPER HIDDEN ADMIN MODAL (5-TAP LOGO) ==================== -->
+        <div id="admin-modal" class="hidden absolute inset-0 z-50 bg-black/85 backdrop-blur-md p-5 flex flex-col justify-center">
+            <div class="glass-card rounded-2xl p-4 space-y-3 border border-amber-400/50">
+                <div class="flex items-center justify-between border-b border-white/15 pb-2">
+                    <span class="text-sm font-extrabold text-amber-300">🔐 Owner & Demo Control Panel</span>
+                    <button onclick="closeAdminModal()" class="text-white/70 hover:text-white text-sm font-bold px-2 py-0.5 rounded bg-white/10 cursor-pointer">✕</button>
+                </div>
+
+                <!-- PIN Gate -->
+                <div id="admin-pin-gate" class="space-y-2.5">
+                    <p class="text-xs text-white/80">ডেমো রিসেট অথবা কাস্টমার লিড ডাউনলোড করতে পিন দিন (Default: 1234):</p>
+                    <input type="password" id="admin-pin-input" maxlength="6" placeholder="Enter PIN" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-amber-400/40 text-white text-center font-mono tracking-widest">
+                    <p id="admin-pin-error" class="hidden text-xs text-red-400 text-center font-bold">ভুল পিন দিয়েছেন!</p>
+                    <button onclick="verifyAdminPin()" class="btn-gold w-full py-2.5 rounded-xl font-bold text-xs uppercase cursor-pointer">Unlock Panel</button>
+                </div>
+
+                <!-- Unlocked Controls -->
+                <div id="admin-unlocked-controls" class="hidden space-y-2.5">
+                    <div class="bg-black/40 rounded-xl p-2.5 text-xs flex justify-between items-center border border-white/10">
+                        <span class="text-white/80">সংগৃহীত কাস্টমার লিড:</span>
+                        <span id="admin-lead-count" class="font-extrabold text-amber-400 text-sm">0 জন</span>
+                    </div>
+
+                    <button onclick="exportLeadsCSV()" class="w-full py-2.5 rounded-xl bg-green-600 hover:bg-green-500 text-white font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer">
+                        <span>📥 Export Customer Leads (CSV)</span>
+                    </button>
+
+                    <button onclick="resetDeviceCooldown()" class="btn-fire w-full py-2.5 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer">
+                        <span>🔄 Reset 24h Cooldown (Demo Mode)</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        /**
+         * ============================================================================
+         * ARIBAH'S KITCHEN RUSH - HARDCORE EDITION + 24H LOCK + SMS GATEWAY ENGINE
+         * ============================================================================
+         */
+
+        // --- 0. SMS GATEWAY CONFIGURATION (BulkSMSBD / SSL Wireless / ElitBuzz / Webhook) ---
+        const SMS_CONFIG = {
+            // Set enabled: true and paste your BulkSMSBD / SSL Wireless API credentials in production
+            enabled: false,
+            provider: 'bulksmsbd', // 'bulksmsbd' | 'custom_webhook'
+            apiUrl: 'https://bulksmsbd.net/api/smsapi',
+            apiKey: '',       // e.g., 'YOUR_BULKSMSBD_API_KEY'
+            senderId: '',     // e.g., '880961761XXXX'
+            adminPin: '1234'  // Owner/Developer 5-tap logo reset PIN
+        };
+
+        const STORAGE_KEYS = {
+            LAST_PLAYED_TS: 'aribah_last_played_ts_v2',
+            LAST_SCORE: 'aribah_last_score_v2',
+            DEVICE_FP: 'aribah_device_fp_v2',
+            LEADS_DB: 'aribah_customer_leads_v2'
+        };
+
+        const COOLDOWN_MS = 24 * 60 * 60 * 1000; // 24 Hours in milliseconds
+
+        // Generate & persist lightweight browser fingerprint alongside localStorage
+        function getDeviceFingerprint() {
+            let fp = localStorage.getItem(STORAGE_KEYS.DEVICE_FP);
+            if (!fp) {
+                const raw = [
+                    navigator.userAgent,
+                    screen.width + 'x' + screen.height,
+                    Intl.DateTimeFormat().resolvedOptions().timeZone,
+                    navigator.language
+                ].join('|');
+                let hash = 0;
+                for (let i = 0; i < raw.length; i++) {
+                    hash = ((hash << 5) - hash) + raw.charCodeAt(i);
+                    hash |= 0;
+                }
+                fp = 'AK-' + Math.abs(hash).toString(36).toUpperCase();
+                localStorage.setItem(STORAGE_KEYS.DEVICE_FP, fp);
+            }
+            return fp;
+        }
+
+        // --- 1. WEB AUDIO SYNTHESIZER (Zero external audio dependencies) ---
+        class SoundFX {
+            constructor() {
+                this.ctx = null;
+                this.muted = false;
+            }
+
+            init() {
+                if (!this.ctx) {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (AudioCtx) this.ctx = new AudioCtx();
+                }
+                if (this.ctx && this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+            }
+
+            playTone(freq, type, duration, vol = 0.15, slideFreq = null) {
+                if (this.muted || !this.ctx) return;
+                try {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = type;
+                    osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+                    if (slideFreq) {
+                        osc.frequency.exponentialRampToValueAtTime(slideFreq, this.ctx.currentTime + duration);
+                    }
+                    gain.gain.setValueAtTime(vol, this.ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + duration);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start();
+                    osc.stop(this.ctx.currentTime + duration);
+                } catch (e) {}
+            }
+
+            catchFood(combo) {
+                const base = 440 + Math.min(combo * 35, 420);
+                this.playTone(base, 'sine', 0.14, 0.16, base * 1.35);
+            }
+
+            specialCatch() {
+                this.playTone(587.33, 'triangle', 0.12, 0.18);
+                setTimeout(() => this.playTone(880, 'triangle', 0.2, 0.18), 70);
+            }
+
+            jump() {
+                this.playTone(260, 'sine', 0.16, 0.14, 540);
+            }
+
+            hitHazard() {
+                this.playTone(150, 'sawtooth', 0.32, 0.25, 45);
+            }
+
+            milestone() {
+                const notes = [523.25, 659.25, 783.99, 1046.5];
+                notes.forEach((n, idx) => {
+                    setTimeout(() => this.playTone(n, 'triangle', 0.18, 0.16), idx * 75);
+                });
+            }
+
+            gameOver(won) {
+                if (won) {
+                    const fanfare = [523.25, 659.25, 783.99, 1046.5, 1318.5];
+                    fanfare.forEach((n, i) => setTimeout(() => this.playTone(n, 'triangle', 0.25, 0.18), i * 100));
+                } else {
+                    const sad = [340, 290, 230, 170];
+                    sad.forEach((n, i) => setTimeout(() => this.playTone(n, 'sawtooth', 0.22, 0.15), i * 120));
+                }
+            }
+        }
+
+        const sfx = new SoundFX();
+
+        document.getElementById('sound-toggle').addEventListener('click', () => {
+            sfx.init();
+            sfx.muted = !sfx.muted;
+            document.getElementById('icon-sound-on').classList.toggle('hidden', sfx.muted);
+            document.getElementById('icon-sound-off').classList.toggle('hidden', !sfx.muted);
+        });
+
+        // --- 2. GLOBAL GAME STATE & 24H COOLDOWN ENGINE ---
+        let selectedMode = 'catcher'; // 'catcher' | 'runner'
+        let animationFrameId = null;
+        let lastTimestamp = 0;
+        let cooldownIntervalId = null;
+        let latestClaimedSmsText = '';
+
+        const gameState = {
+            running: false,
+            score: 0,
+            lives: 3,
+            combo: 0,
+            multiplier: 1,
+            difficultyLevel: 1,
+            unlockedMilestone: 0, // 0, 100, 200, 300
+            spawnTimer: 0,
+            distanceAccumulator: 0,
+            entities: [],
+            particles: [],
+            floatingTexts: [],
+            bgStars: [],
+            roadOffset: 0
+        };
+
+        const player = {
+            x: 0,
+            y: 0,
+            width: 64, // Narrower pan hitbox for higher skill requirement
+            height: 26,
+            targetX: 0,
+            vy: 0,
+            isGrounded: true,
+            jumpsLeft: 2,
+            invulnerableTimer: 0
+        };
+
+        // Reduced Food Points so 100 / 200 / 300 require genuine focus & streaks
+        const FOOD_CATALOG = [
+            { id: 'burger', emoji: '🍔', label: 'Burger', points: 5, weight: 36, color: '#FFD166' },
+            { id: 'pizza', emoji: '🍕', label: 'Pizza', points: 6, weight: 28, color: '#FF9F1C' },
+            { id: 'biryani', emoji: '🍲', label: 'Biryani', points: 8, weight: 22, color: '#F5A623' },
+            { id: 'setmenu', emoji: '🍱', label: 'Set Menu', points: 10, weight: 14, color: '#4ADE80' }
+        ];
+
+        // Hazards: Bombs deal 2 hearts damage; Chili/Cleaver/Burnt Pan deal 1 heart damage
+        const HAZARD_CATALOG = [
+            { id: 'bomb', emoji: '💣', label: 'Bomb', damage: 2, color: '#EF4444' },
+            { id: 'chili', emoji: '🌶️', label: 'Extra Hot', damage: 1, color: '#F87171' },
+            { id: 'knife', emoji: '🔪', label: 'Cleaver', damage: 1, color: '#E2E8F0' },
+            { id: 'burnt', emoji: '🥘', label: 'Burnt Pan', damage: 1, color: '#94A3B8' }
+        ];
+
+        const RUNNER_OBSTACLES = [
+            { id: 'cone', emoji: '🚧', width: 32, height: 34, damage: 1 },
+            { id: 'fire', emoji: '🔥', width: 32, height: 36, damage: 1 },
+            { id: 'pothole', emoji: '🕳️', width: 34, height: 22, damage: 1 },
+            { id: 'crow', emoji: '🦅', width: 36, height: 26, flying: true, damage: 1 }
+        ];
+
+        // Check if device is currently locked under 24-hour cooldown
+        function getRemainingCooldownMs() {
+            const lastTs = parseInt(localStorage.getItem(STORAGE_KEYS.LAST_PLAYED_TS) || '0', 10);
+            if (!lastTs) return 0;
+            const elapsed = Date.now() - lastTs;
+            return Math.max(0, COOLDOWN_MS - elapsed);
+        }
+
+        function formatDurationHHMMSS(ms) {
+            const totalSec = Math.ceil(ms / 1000);
+            const hrs = Math.floor(totalSec / 3600);
+            const mins = Math.floor((totalSec % 3600) / 60);
+            const secs = totalSec % 60;
+            return `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        }
+
+        function refreshHomeLockState() {
+            const remaining = getRemainingCooldownMs();
+            const activeControls = document.getElementById('home-active-controls');
+            const cooldownBox = document.getElementById('home-cooldown-box');
+
+            if (cooldownIntervalId) {
+                clearInterval(cooldownIntervalId);
+                cooldownIntervalId = null;
+            }
+
+            if (remaining > 0) {
+                activeControls.classList.add('hidden');
+                cooldownBox.classList.remove('hidden');
+
+                const lastScore = localStorage.getItem(STORAGE_KEYS.LAST_SCORE) || '0';
+                document.getElementById('cooldown-last-summary').textContent = `গত খেলার স্কোর: ${lastScore} পয়েন্ট • Device ID: ${getDeviceFingerprint()}`;
+
+                const updateTimer = () => {
+                    const rem = getRemainingCooldownMs();
+                    if (rem <= 0) {
+                        refreshHomeLockState();
+                        return;
+                    }
+                    document.getElementById('cooldown-countdown-text').textContent = formatDurationHHMMSS(rem);
+                };
+
+                updateTimer();
+                cooldownIntervalId = setInterval(updateTimer, 1000);
+            } else {
+                activeControls.classList.remove('hidden');
+                cooldownBox.classList.add('hidden');
+            }
+        }
+
+        // Canvas Setup
+        const canvas = document.getElementById('game-canvas');
+        const ctx = canvas.getContext('2d');
+        let canvasWidth = 360;
+        let canvasHeight = 560;
+
+        function resizeCanvas() {
+            const wrapper = document.getElementById('canvas-wrapper');
+            if (!wrapper) return;
+            const rect = wrapper.getBoundingClientRect();
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            canvasWidth = rect.width || 360;
+            canvasHeight = rect.height || 560;
+            canvas.width = canvasWidth * dpr;
+            canvas.height = canvasHeight * dpr;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            if (selectedMode === 'catcher') {
+                player.y = canvasHeight - 62;
+                player.x = Math.min(Math.max(player.x, player.width / 2), canvasWidth - player.width / 2);
+            } else {
+                const groundY = canvasHeight - 75;
+                if (player.isGrounded) player.y = groundY;
+            }
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+
+        // --- 3. UI NAVIGATION & MODE SELECTION ---
+        function selectGameMode(mode) {
+            selectedMode = mode;
+            sfx.init();
+            sfx.playTone(520, 'sine', 0.08, 0.1);
+            document.getElementById('select-mode-catcher').classList.toggle('active', mode === 'catcher');
+            document.getElementById('select-mode-runner').classList.toggle('active', mode === 'runner');
+        }
+
+        function showScreen(screenId) {
+            ['screen-start', 'screen-game', 'screen-gameover'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            document.getElementById(screenId).classList.remove('hidden');
+            if (screenId === 'screen-start') {
+                refreshHomeLockState();
+            }
+        }
+
+        function backToMenu() {
+            gameState.running = false;
+            if (animationFrameId) cancelAnimationFrame(animationFrameId);
+            showScreen('screen-start');
+        }
+
+        // --- 4. START & INITIALIZE GAME ---
+        function startGame() {
+            // Enforce strict 24-hour lock before allowing start
+            if (getRemainingCooldownMs() > 0) {
+                refreshHomeLockState();
+                return;
+            }
+
+            sfx.init();
+            sfx.playTone(440, 'triangle', 0.15, 0.15, 660);
+
+            showScreen('screen-game');
+            resizeCanvas();
+
+            gameState.running = true;
+            gameState.score = 0;
+            gameState.lives = 3;
+            gameState.combo = 0;
+            gameState.multiplier = 1;
+            gameState.difficultyLevel = 1;
+            gameState.unlockedMilestone = 0;
+            gameState.spawnTimer = 0.35;
+            gameState.distanceAccumulator = 0;
+            gameState.entities = [];
+            gameState.particles = [];
+            gameState.floatingTexts = [];
+            gameState.roadOffset = 0;
+
+            gameState.bgStars = Array.from({ length: 24 }, () => ({
+                x: Math.random() * canvasWidth,
+                y: Math.random() * canvasHeight,
+                r: Math.random() * 2 + 0.8,
+                speed: Math.random() * 25 + 10,
+                alpha: Math.random() * 0.5 + 0.2
+            }));
+
+            const hintEl = document.getElementById('control-hint');
+            hintEl.style.opacity = '1';
+
+            if (selectedMode === 'catcher') {
+                player.width = 62; // Tighter skill hitbox
+                player.height = 26;
+                player.x = canvasWidth / 2;
+                player.targetX = canvasWidth / 2;
+                player.y = canvasHeight - 62;
+                player.invulnerableTimer = 0;
+                hintEl.textContent = '👈 আঙুল দিয়ে স্লাইড করে প্যান সরান 👉';
+            } else {
+                player.width = 42;
+                player.height = 46;
+                player.x = 66;
+                player.y = canvasHeight - 75;
+                player.vy = 0;
+                player.isGrounded = true;
+                player.jumpsLeft = 2;
+                player.invulnerableTimer = 0;
+                hintEl.textContent = '👆 ট্যাপ করে জাম্প দিন (ডাবল জাম্প আছে!)';
+            }
+
+            setTimeout(() => {
+                if (hintEl) hintEl.style.opacity = '0';
+            }, 2600);
+
+            updateHUD();
+            lastTimestamp = performance.now();
+            if (animationFrameId) cancelAnimationFrame(animationFrameId);
+            animationFrameId = requestAnimationFrame(gameLoop);
+        }
+
+        // --- 5. INPUT CONTROLS (Touch, Mouse & Keyboard) ---
+        let isPointerDown = false;
+
+        function handlePointerMove(clientX) {
+            if (!gameState.running || selectedMode !== 'catcher') return;
+            const rect = canvas.getBoundingClientRect();
+            const relX = clientX - rect.left;
+            const halfW = player.width / 2;
+            player.targetX = Math.max(halfW + 6, Math.min(canvasWidth - halfW - 6, relX));
+        }
+
+        function triggerRunnerJump() {
+            if (!gameState.running || selectedMode !== 'runner') return;
+            if (player.jumpsLeft > 0) {
+                player.vy = player.jumpsLeft === 2 ? -635 : -555;
+                player.isGrounded = false;
+                player.jumpsLeft--;
+                sfx.jump();
+                spawnParticles(player.x, player.y + 15, '#FFD166', 8);
+            }
+        }
+
+        canvas.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            sfx.init();
+            isPointerDown = true;
+            if (selectedMode === 'catcher') {
+                handlePointerMove(e.touches[0].clientX);
+            } else {
+                triggerRunnerJump();
+            }
+        }, { passive: false });
+
+        canvas.addEventListener('touchmove', (e) => {
+            e.preventDefault();
+            if (selectedMode === 'catcher') {
+                handlePointerMove(e.touches[0].clientX);
+            }
+        }, { passive: false });
+
+        canvas.addEventListener('touchend', () => { isPointerDown = false; });
+
+        canvas.addEventListener('mousedown', (e) => {
+            sfx.init();
+            isPointerDown = true;
+            if (selectedMode === 'catcher') {
+                handlePointerMove(e.clientX);
+            } else {
+                triggerRunnerJump();
+            }
+        });
+
+        window.addEventListener('mousemove', (e) => {
+            if (isPointerDown && selectedMode === 'catcher') {
+                handlePointerMove(e.clientX);
+            }
+        });
+
+        window.addEventListener('mouseup', () => { isPointerDown = false; });
+
+        const keys = {};
+        window.addEventListener('keydown', (e) => {
+            keys[e.code] = true;
+            if ((e.code === 'Space' || e.code === 'ArrowUp') && selectedMode === 'runner') {
+                e.preventDefault();
+                triggerRunnerJump();
+            }
+        });
+        window.addEventListener('keyup', (e) => { keys[e.code] = false; });
+
+        // --- 6. HARDCORE DIFFICULTY & SPAWNING LOGIC ---
+        function updateDifficulty() {
+            // Accelerates every 25 points instead of 40 so 200 & 300 are genuinely elite scores
+            const newLevel = 1 + Math.floor(gameState.score / 25);
+            if (newLevel > gameState.difficultyLevel) {
+                gameState.difficultyLevel = newLevel;
+                addFloatingText(canvasWidth / 2, canvasHeight * 0.35, `SPEED UP! LVL ${newLevel}`, '#FF7043', 20);
+            }
+        }
+
+        function pickWeightedFood() {
+            const totalWeight = FOOD_CATALOG.reduce((sum, item) => sum + item.weight, 0);
+            let rand = Math.random() * totalWeight;
+            for (const item of FOOD_CATALOG) {
+                if (rand < item.weight) return item;
+                rand -= item.weight;
+            }
+            return FOOD_CATALOG[0];
+        }
+
+        function spawnEntity() {
+            const lvl = gameState.difficultyLevel;
+
+            if (selectedMode === 'catcher') {
+                // High hazard ratio: starts at 38% and climbs up to 54%
+                const hazardChance = Math.min(0.38 + (lvl - 1) * 0.03, 0.54);
+                const isHazard = Math.random() < hazardChance;
+                const margin = 32;
+                const spawnX = margin + Math.random() * (canvasWidth - margin * 2);
+
+                // Faster initial fall speed & steeper scaling
+                const baseSpeed = 295 + (lvl - 1) * 44 + Math.random() * 75;
+                // Zig-zag / curved fall starts right from Level 1 (stronger in higher levels)
+                const swayAmp = Math.random() < 0.6 ? (24 + lvl * 9) : 0;
+                const swayFreq = 2.8 + Math.random() * 2.2;
+
+                if (isHazard) {
+                    const haz = HAZARD_CATALOG[Math.floor(Math.random() * HAZARD_CATALOG.length)];
+                    gameState.entities.push({
+                        type: 'hazard',
+                        hazardData: haz,
+                        emoji: haz.emoji,
+                        x: spawnX,
+                        baseX: spawnX,
+                        y: -30,
+                        radius: 19,
+                        vy: baseSpeed * 1.12,
+                        swayAmp: swayAmp * 0.85,
+                        swayFreq,
+                        phase: Math.random() * Math.PI * 2,
+                        rotation: 0,
+                        rotSpeed: (Math.random() - 0.5) * 7
+                    });
+                } else {
+                    const food = pickWeightedFood();
+                    gameState.entities.push({
+                        type: 'food',
+                        foodData: food,
+                        emoji: food.emoji,
+                        x: spawnX,
+                        baseX: spawnX,
+                        y: -30,
+                        radius: 20,
+                        vy: baseSpeed,
+                        swayAmp,
+                        swayFreq,
+                        phase: Math.random() * Math.PI * 2,
+                        rotation: 0,
+                        rotSpeed: (Math.random() - 0.5) * 3.5
+                    });
+
+                    // Tricky Bait Pattern: 48% chance to drop a hazard right alongside high-value Biryani/Set Menu!
+                    if ((food.id === 'biryani' || food.id === 'setmenu') && Math.random() < 0.48) {
+                        const offsetDir = spawnX > canvasWidth / 2 ? -58 : 58;
+                        const baitX = Math.max(26, Math.min(canvasWidth - 26, spawnX + offsetDir));
+                        const haz = HAZARD_CATALOG[Math.floor(Math.random() * HAZARD_CATALOG.length)];
+                        gameState.entities.push({
+                            type: 'hazard',
+                            hazardData: haz,
+                            emoji: haz.emoji,
+                            x: baitX,
+                            baseX: baitX,
+                            y: -48,
+                            radius: 18,
+                            vy: baseSpeed * 1.05,
+                            swayAmp: 0,
+                            swayFreq: 0,
+                            phase: 0,
+                            rotation: 0,
+                            rotSpeed: 5
+                        });
+                    }
+                }
+            } else {
+                // RUNNER MODE SPAWNING (Faster scroll & tighter obstacles)
+                const runSpeed = 365 + (lvl - 1) * 42;
+                const groundY = canvasHeight - 75;
+                const spawnObstacle = Math.random() < 0.65;
+
+                if (spawnObstacle) {
+                    // Flying crows appear immediately from Level 1 to force jump precision
+                    const useFlying = Math.random() < Math.min(0.32 + lvl * 0.04, 0.52);
+                    const pool = useFlying
+                        ? RUNNER_OBSTACLES.filter(o => o.flying)
+                        : RUNNER_OBSTACLES.filter(o => !o.flying);
+                    const obs = pool[Math.floor(Math.random() * pool.length)];
+                    const yPos = obs.flying ? groundY - 56 : groundY;
+
+                    gameState.entities.push({
+                        type: 'obstacle',
+                        hazardData: obs,
+                        emoji: obs.emoji,
+                        x: canvasWidth + 30,
+                        y: yPos,
+                        width: obs.width,
+                        height: obs.height,
+                        vx: -runSpeed
+                    });
+
+                    // Place food either high (requiring double jump over ground obstacle) or low (under flying crow)
+                    if (Math.random() < 0.72) {
+                        const food = pickWeightedFood();
+                        const foodY = obs.flying ? groundY - 18 : groundY - 96;
+                        gameState.entities.push({
+                            type: 'food',
+                            foodData: food,
+                            emoji: food.emoji,
+                            x: canvasWidth + 32,
+                            y: foodY,
+                            radius: 18,
+                            vx: -runSpeed
+                        });
+                    }
+                } else {
+                    const food = pickWeightedFood();
+                    const heightOffset = Math.random() < 0.5 ? 24 : 102;
+                    gameState.entities.push({
+                        type: 'food',
+                        foodData: food,
+                        emoji: food.emoji,
+                        x: canvasWidth + 30,
+                        y: groundY - heightOffset,
+                        radius: 19,
+                        vx: -runSpeed
+                    });
+                }
+            }
+        }
+
+        // --- 7. PARTICLES & FLOATING SCORE POPUPS ---
+        function spawnParticles(x, y, color, count = 12) {
+            for (let i = 0; i < count; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 160 + 40;
+                gameState.particles.push({
+                    x, y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    size: Math.random() * 4 + 2,
+                    color,
+                    alpha: 1,
+                    life: Math.random() * 0.4 + 0.25
+                });
+            }
+        }
+
+        function addFloatingText(x, y, text, color = '#FFD166', size = 18) {
+            gameState.floatingTexts.push({
+                x, y, text, color, size,
+                vy: -65,
+                alpha: 1,
+                life: 0.85
+            });
+        }
+
+        function triggerScreenShake() {
+            const shell = document.getElementById('app-shell');
+            shell.classList.remove('shake-screen');
+            void shell.offsetWidth;
+            shell.classList.add('shake-screen');
+        }
+
+        // --- 8. MAIN UPDATE & PHYSICS STEP ---
+        function update(dt) {
+            if (!gameState.running) return;
+
+            gameState.bgStars.forEach(s => {
+                s.y += s.speed * dt;
+                if (s.y > canvasHeight) {
+                    s.y = 0;
+                    s.x = Math.random() * canvasWidth;
+                }
+            });
+
+            if (player.invulnerableTimer > 0) {
+                player.invulnerableTimer -= dt;
+            }
+
+            // Tighter spawn intervals
+            gameState.spawnTimer -= dt;
+            if (gameState.spawnTimer <= 0) {
+                spawnEntity();
+                const minInterval = selectedMode === 'catcher' ? 0.28 : 0.58;
+                const baseInterval = selectedMode === 'catcher' ? 0.68 : 1.05;
+                gameState.spawnTimer = Math.max(minInterval, baseInterval - (gameState.difficultyLevel - 1) * 0.065);
+            }
+
+            if (selectedMode === 'catcher') {
+                const moveSpeed = 520;
+                if (keys['ArrowLeft'] || keys['KeyA']) player.targetX -= moveSpeed * dt;
+                if (keys['ArrowRight'] || keys['KeyD']) player.targetX += moveSpeed * dt;
+                const halfW = player.width / 2;
+                player.targetX = Math.max(halfW + 6, Math.min(canvasWidth - halfW - 6, player.targetX));
+                player.x += (player.targetX - player.x) * Math.min(1, dt * 24);
+            } else {
+                const groundY = canvasHeight - 75;
+                const runSpeed = 365 + (gameState.difficultyLevel - 1) * 42;
+                gameState.roadOffset = (gameState.roadOffset + runSpeed * dt) % 48;
+
+                // Slow passive survival distance score (+1 pt per ~1.2 seconds)
+                gameState.distanceAccumulator += dt * 0.85;
+                if (gameState.distanceAccumulator >= 1) {
+                    const whole = Math.floor(gameState.distanceAccumulator);
+                    gameState.distanceAccumulator -= whole;
+                    gameState.score += whole;
+                    checkMilestones();
+                    updateDifficulty();
+                    updateHUD();
+                }
+
+                player.vy += 1820 * dt;
+                player.y += player.vy * dt;
+
+                if (player.y >= groundY) {
+                    player.y = groundY;
+                    player.vy = 0;
+                    player.isGrounded = true;
+                    player.jumpsLeft = 2;
+                }
+            }
+
+            // Update Entities & Check Collisions
+            for (let i = gameState.entities.length - 1; i >= 0; i--) {
+                const ent = gameState.entities[i];
+
+                if (selectedMode === 'catcher') {
+                    ent.y += ent.vy * dt;
+                    ent.phase += ent.swayFreq * dt;
+                    ent.rotation += ent.rotSpeed * dt;
+                    if (ent.swayAmp > 0) {
+                        ent.x = Math.max(22, Math.min(canvasWidth - 22, ent.baseX + Math.sin(ent.phase) * ent.swayAmp));
+                    }
+
+                    const panTop = player.y - 11;
+                    const panBottom = player.y + 16;
+                    const panLeft = player.x - player.width * 0.48;
+                    const panRight = player.x + player.width * 0.48;
+
+                    if (ent.y + ent.radius >= panTop && ent.y - ent.radius <= panBottom &&
+                        ent.x + ent.radius * 0.68 >= panLeft && ent.x - ent.radius * 0.68 <= panRight) {
+                        
+                        handleCollision(ent);
+                        gameState.entities.splice(i, 1);
+                        continue;
+                    }
+
+                    // Missed off bottom: dropping ANY food resets combo, dropping Set Menu costs 1 life!
+                    if (ent.y - ent.radius > canvasHeight) {
+                        if (ent.type === 'food') {
+                            if (gameState.combo > 0) {
+                                gameState.combo = 0;
+                                gameState.multiplier = 1;
+                                updateHUD();
+                            }
+                            if (ent.foodData.id === 'setmenu') {
+                                gameState.lives--;
+                                sfx.hitHazard();
+                                triggerScreenShake();
+                                addFloatingText(ent.x, canvasHeight - 28, 'Set Menu Missed! -1 ❤️', '#EF4444', 14);
+                                updateHUD();
+                                if (gameState.lives <= 0) {
+                                    endGame();
+                                    return;
+                                }
+                            }
+                        }
+                        gameState.entities.splice(i, 1);
+                    }
+                } else {
+                    ent.x += ent.vx * dt;
+
+                    const pLeft = player.x - 14;
+                    const pRight = player.x + 14;
+                    const pTop = player.y - 36;
+                    const pBottom = player.y + 3;
+
+                    const eRadius = ent.radius || 15;
+                    if (ent.x + eRadius >= pLeft && ent.x - eRadius <= pRight &&
+                        ent.y + eRadius >= pTop && ent.y - eRadius <= pBottom) {
+                        
+                        handleCollision(ent);
+                        gameState.entities.splice(i, 1);
+                        continue;
+                    }
+
+                    if (ent.x < -50) {
+                        gameState.entities.splice(i, 1);
+                    }
+                }
+            }
+
+            for (let i = gameState.particles.length - 1; i >= 0; i--) {
+                const p = gameState.particles[i];
+                p.x += p.vx * dt;
+                p.y += p.vy * dt;
+                p.life -= dt;
+                p.alpha = Math.max(0, p.life * 2);
+                if (p.life <= 0) gameState.particles.splice(i, 1);
+            }
+
+            for (let i = gameState.floatingTexts.length - 1; i >= 0; i--) {
+                const ft = gameState.floatingTexts[i];
+                ft.y += ft.vy * dt;
+                ft.life -= dt;
+                ft.alpha = Math.max(0, ft.life * 1.2);
+                if (ft.life <= 0) gameState.floatingTexts.splice(i, 1);
+            }
+        }
+
+        function handleCollision(ent) {
+            if (ent.type === 'food') {
+                gameState.combo++;
+                // Harder combo threshold: 7 consecutive catches for 1.5x, 15 for 2x
+                gameState.multiplier = gameState.combo >= 15 ? 2 : (gameState.combo >= 7 ? 1.5 : 1);
+                const gained = Math.round(ent.foodData.points * gameState.multiplier);
+                gameState.score += gained;
+
+                if (ent.foodData.id === 'setmenu') {
+                    sfx.specialCatch();
+                } else {
+                    sfx.catchFood(gameState.combo);
+                }
+
+                spawnParticles(ent.x, ent.y, ent.foodData.color, 14);
+                const multTag = gameState.multiplier > 1 ? ` (${gameState.multiplier}x)` : '';
+                addFloatingText(ent.x, ent.y - 10, `+${gained}${multTag}`, ent.foodData.color, 19);
+
+                checkMilestones();
+                updateDifficulty();
+                updateHUD();
+            } else {
+                if (player.invulnerableTimer > 0) return;
+
+                const dmg = (ent.hazardData && ent.hazardData.damage) ? ent.hazardData.damage : 1;
+                gameState.lives = Math.max(0, gameState.lives - dmg);
+                gameState.combo = 0;
+                gameState.multiplier = 1;
+                player.invulnerableTimer = 1.05;
+
+                sfx.hitHazard();
+                triggerScreenShake();
+                spawnParticles(ent.x, ent.y, '#EF4444', 24);
+                addFloatingText(ent.x, ent.y - 15, `-${dmg} ❤️ BOOM!`, '#EF4444', 20);
+                updateHUD();
+
+                if (gameState.lives <= 0) {
+                    endGame();
+                }
+            }
+        }
+
+        function checkMilestones() {
+            const s = gameState.score;
+            if (s >= 300 && gameState.unlockedMilestone < 300) {
+                gameState.unlockedMilestone = 300;
+                sfx.milestone();
+                addFloatingText(canvasWidth / 2, canvasHeight * 0.42, '🎉 15% OFF UNLOCKED!', '#FFD166', 22);
+            } else if (s >= 200 && gameState.unlockedMilestone < 200) {
+                gameState.unlockedMilestone = 200;
+                sfx.milestone();
+                addFloatingText(canvasWidth / 2, canvasHeight * 0.42, '🔥 10% OFF UNLOCKED!', '#FF9F1C', 21);
+            } else if (s >= 100 && gameState.unlockedMilestone < 100) {
+                gameState.unlockedMilestone = 100;
+                sfx.milestone();
+                addFloatingText(canvasWidth / 2, canvasHeight * 0.42, '⭐ 5% OFF UNLOCKED!', '#4ADE80', 20);
+            }
+        }
+
+        function updateHUD() {
+            document.getElementById('hud-score').textContent = gameState.score;
+            document.getElementById('hud-level').textContent = `LVL ${gameState.difficultyLevel}`;
+
+            const comboBadge = document.getElementById('hud-combo-badge');
+            if (gameState.multiplier > 1) {
+                comboBadge.classList.remove('hidden');
+                comboBadge.textContent = `${gameState.multiplier}x COMBO!`;
+            } else {
+                comboBadge.classList.add('hidden');
+            }
+
+            const livesEl = document.getElementById('hud-lives');
+            livesEl.innerHTML = '';
+            for (let i = 0; i < 3; i++) {
+                livesEl.innerHTML += `<span class="text-base transition-transform ${i < gameState.lives ? 'scale-100' : 'opacity-25 grayscale scale-75'}">❤️</span>`;
+            }
+
+            const pct = Math.min(100, (gameState.score / 300) * 100);
+            document.getElementById('hud-progress-bar').style.width = `${pct}%`;
+
+            document.getElementById('tier-label-100').className = gameState.score >= 100 ? 'text-green-400 font-extrabold' : 'text-amber-300/80';
+            document.getElementById('tier-label-200').className = gameState.score >= 200 ? 'text-orange-400 font-extrabold' : 'text-orange-300/80';
+            document.getElementById('tier-label-300').className = gameState.score >= 300 ? 'text-yellow-300 font-extrabold' : 'text-yellow-300/80';
+        }
+
+        // --- 9. CANVAS RENDERING ---
+        function render() {
+            ctx.clearRect(0, 0, canvasWidth, canvasHeight);
+
+            // Rich Brand Plum Gradient Backdrop
+            const bgGrad = ctx.createLinearGradient(0, 0, 0, canvasHeight);
+            bgGrad.addColorStop(0, '#4A154B');
+            bgGrad.addColorStop(0.55, '#320D3B');
+            bgGrad.addColorStop(1, '#1E082E');
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, canvasWidth, canvasHeight);
+
+            // Subtle Watermark Branding in Center Canvas
+            ctx.save();
+            ctx.globalAlpha = 0.06;
+            ctx.fillStyle = '#FFD166';
+            ctx.font = 'bold 34px Pacifico, cursive';
+            ctx.textAlign = 'center';
+            ctx.fillText("Aribah's Kitchen", canvasWidth / 2, canvasHeight * 0.48);
+            ctx.font = 'bold 14px Poppins, sans-serif';
+            ctx.fillText("FARMGATE • NAKHALPARA", canvasWidth / 2, canvasHeight * 0.53);
+            ctx.restore();
+
+            // Floating Golden Kitchen Embers
+            gameState.bgStars.forEach(s => {
+                ctx.fillStyle = `rgba(255, 209, 102, ${s.alpha})`;
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            // Mode-specific Ground / Stage
+            if (selectedMode === 'runner') {
+                const groundY = canvasHeight - 75;
+                // Dhaka Street / Kitchen Counter Track
+                ctx.fillStyle = '#180524';
+                ctx.fillRect(0, groundY + 14, canvasWidth, 65);
+
+                // Glowing Gold Track Line
+                ctx.strokeStyle = '#F5A623';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.moveTo(0, groundY + 14);
+                ctx.lineTo(canvasWidth, groundY + 14);
+                ctx.stroke();
+
+                // Moving Road Dashes
+                ctx.strokeStyle = 'rgba(255, 209, 102, 0.35)';
+                ctx.lineWidth = 3;
+                ctx.setLineDash([24, 24]);
+                ctx.lineDashOffset = gameState.roadOffset;
+                ctx.beginPath();
+                ctx.moveTo(0, groundY + 38);
+                ctx.lineTo(canvasWidth, groundY + 38);
+                ctx.stroke();
+                ctx.setLineDash([]);
+            }
+
+            // Draw Entities (Foods & Hazards)
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            gameState.entities.forEach(ent => {
+                ctx.save();
+                ctx.translate(ent.x, ent.y);
+                if (ent.rotation) ctx.rotate(ent.rotation);
+
+                // Subtle Glow behind Food Items
+                if (ent.type === 'food') {
+                    ctx.shadowColor = ent.foodData.color;
+                    ctx.shadowBlur = 14;
+                } else {
+                    ctx.shadowColor = '#EF4444';
+                    ctx.shadowBlur = 12;
+                }
+
+                ctx.font = '34px Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif';
+                ctx.fillText(ent.emoji, 0, 0);
+                ctx.restore();
+            });
+
+            // Draw Player Character
+            ctx.save();
+            if (player.invulnerableTimer > 0 && Math.floor(player.invulnerableTimer * 16) % 2 === 0) {
+                ctx.globalAlpha = 0.45;
+            }
+
+            if (selectedMode === 'catcher') {
+                drawFlamingFryingPan(player.x, player.y, player.width);
+            } else {
+                drawDeliveryRider(player.x, player.y);
+            }
+            ctx.restore();
+
+            // Draw Particles
+            gameState.particles.forEach(p => {
+                ctx.save();
+                ctx.globalAlpha = p.alpha;
+                ctx.fillStyle = p.color;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            });
+
+            // Draw Floating Score Texts
+            gameState.floatingTexts.forEach(ft => {
+                ctx.save();
+                ctx.globalAlpha = ft.alpha;
+                ctx.font = `900 ${ft.size}px Poppins, Hind Siliguri, sans-serif`;
+                ctx.textAlign = 'center';
+                ctx.fillStyle = '#1E082E';
+                ctx.fillText(ft.text, ft.x + 1.5, ft.y + 1.5);
+                ctx.fillStyle = ft.color;
+                ctx.fillText(ft.text, ft.x, ft.y);
+                ctx.restore();
+            });
+        }
+
+        // Custom Drawn Signature Flaming Pan (Matches Aribah's Logo)
+        function drawFlamingFryingPan(x, y, width) {
+            ctx.save();
+            ctx.translate(x, y);
+
+            // Underneath Sizzle Flame Glow
+            const flicker = Math.sin(performance.now() * 0.02) * 3;
+            ctx.fillStyle = '#FF5722';
+            ctx.beginPath();
+            ctx.ellipse(0, 14, width * 0.36 + flicker, 7, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Pan Handle on Right
+            ctx.fillStyle = '#F5A623';
+            ctx.strokeStyle = '#9A5B04';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.roundRect(width * 0.42, -5, 24, 9, 4.5);
+            ctx.fill();
+            ctx.stroke();
+
+            // Pan Bowl
+            const bowlGrad = ctx.createLinearGradient(0, -10, 0, 16);
+            bowlGrad.addColorStop(0, '#FFD166');
+            bowlGrad.addColorStop(0.5, '#F5A623');
+            bowlGrad.addColorStop(1, '#C47808');
+            ctx.fillStyle = bowlGrad;
+
+            ctx.beginPath();
+            ctx.moveTo(-width / 2, -6);
+            ctx.lineTo(width / 2, -6);
+            ctx.quadraticCurveTo(width * 0.42, 16, 0, 16);
+            ctx.quadraticCurveTo(-width * 0.42, 16, -width / 2, -6);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            // Inner Rim Highlight
+            ctx.fillStyle = '#5C2D06';
+            ctx.beginPath();
+            ctx.ellipse(0, -6, width * 0.48, 5, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.restore();
+        }
+
+        // Custom Drawn Delivery Rider / Chef on Scooter
+        function drawDeliveryRider(x, y) {
+            ctx.save();
+            ctx.translate(x, y);
+
+            // Delivery Box on Back (Brand Plum & Gold)
+            ctx.fillStyle = '#4A154B';
+            ctx.strokeStyle = '#FFD166';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.roundRect(-24, -34, 22, 20, 4);
+            ctx.fill();
+            ctx.stroke();
+
+            // Tiny Gold Flame Icon on Delivery Box
+            ctx.fillStyle = '#F5A623';
+            ctx.beginPath();
+            ctx.arc(-13, -24, 4, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Rider Emoji + Scooter
+            ctx.font = '38px Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'bottom';
+            // Flip scooter horizontally so it faces right
+            ctx.scale(-1, 1);
+            ctx.fillText('🛵', -4, 14);
+
+            ctx.restore();
+        }
+
+        // --- 10. MAIN GAME LOOP ---
+        function gameLoop(timestamp) {
+            if (!gameState.running) return;
+            const dt = Math.min((timestamp - lastTimestamp) / 1000, 0.05);
+            lastTimestamp = timestamp;
+
+            update(dt);
+            render();
+
+            animationFrameId = requestAnimationFrame(gameLoop);
+        }
+
+        // --- 11. GAME OVER, 24H LOCK RECORDING & SMS-ONLY REWARD DISPATCH ---
+        function getDiscountTier(score) {
+            if (score >= 300) return { percent: 15, prefix: 'ARIBAH15', badgeClass: 'bg-yellow-400 text-purple-950' };
+            if (score >= 200) return { percent: 10, prefix: 'ARIBAH10', badgeClass: 'bg-orange-500 text-white' };
+            if (score >= 100) return { percent: 5, prefix: 'ARIBAH05', badgeClass: 'bg-green-400 text-purple-950' };
+            return null;
+        }
+
+        function endGame() {
+            gameState.running = false;
+            if (animationFrameId) cancelAnimationFrame(animationFrameId);
+
+            const score = gameState.score;
+
+            // Immediately enforce 24-hour device lock (prevents endless practice)
+            localStorage.setItem(STORAGE_KEYS.LAST_PLAYED_TS, String(Date.now()));
+            localStorage.setItem(STORAGE_KEYS.LAST_SCORE, String(score));
+            getDeviceFingerprint();
+
+            const tier = getDiscountTier(score);
+            sfx.gameOver(Boolean(tier));
+
+            showScreen('screen-gameover');
+
+            document.getElementById('final-score-display').textContent = score;
+            const tierPill = document.getElementById('unlocked-tier-pill');
+            const claimBox = document.getElementById('claim-form-box');
+            const smsSentBox = document.getElementById('sms-sent-box');
+            const tryAgainBox = document.getElementById('try-again-box');
+
+            claimBox.classList.add('hidden');
+            smsSentBox.classList.add('hidden');
+            tryAgainBox.classList.add('hidden');
+            document.getElementById('simulated-sms-preview').classList.add('hidden');
+            document.getElementById('form-error-msg').classList.add('hidden');
+
+            if (tier) {
+                document.getElementById('result-emoji').textContent = '🏆';
+                document.getElementById('result-title').textContent = 'অসাধারণ খেলেছেন!';
+                document.getElementById('result-subtitle').textContent = 'আপনি Aribah\'s Kitchen-এর স্পেশাল ডিসকাউন্ট জিতেছেন';
+                
+                tierPill.textContent = `🎉 ${tier.percent}% DISCOUNT UNLOCKED!`;
+                tierPill.className = `mt-1 px-3.5 py-1 rounded-full text-xs font-extrabold ${tier.badgeClass}`;
+
+                document.getElementById('form-discount-text').textContent = `${tier.percent}% ডিসকাউন্ট`;
+                claimBox.classList.remove('hidden');
+            } else {
+                document.getElementById('result-emoji').textContent = '😅';
+                document.getElementById('result-title').textContent = 'গেম ওভার!';
+                document.getElementById('result-subtitle').textContent = 'ডিসকাউন্ট পেতে কমপক্ষে ১০০ পয়েন্ট প্রয়োজন';
+
+                tierPill.textContent = 'ডিসকাউন্ট আনলক হয়নি';
+                tierPill.className = 'mt-1 px-3 py-0.5 rounded-full text-xs font-bold bg-white/10 text-white/75';
+
+                document.getElementById('points-needed-text').textContent = `${100 - score}`;
+                tryAgainBox.classList.remove('hidden');
+            }
+        }
+
+        async function dispatchSmsReward() {
+            const nameInput = document.getElementById('player-name').value.trim();
+            const phoneInput = document.getElementById('player-phone').value.trim();
+            const orderType = document.querySelector('input[name="order-type"]:checked').value;
+            const errorEl = document.getElementById('form-error-msg');
+            const sendBtn = document.getElementById('btn-send-sms');
+
+            if (!nameInput || nameInput.length < 2) {
+                errorEl.textContent = '⚠️ অনুগ্রহ করে আপনার সঠিক নাম লিখুন।';
+                errorEl.classList.remove('hidden');
+                return;
+            }
+
+            if (!/^01[3-9]\d{8}$/.test(phoneInput)) {
+                errorEl.textContent = '⚠️ সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন (যেমন: 017XXXXXXXX)। ভুল নম্বরে SMS যাবে না!';
+                errorEl.classList.remove('hidden');
+                return;
+            }
+
+            errorEl.classList.add('hidden');
+            sendBtn.disabled = true;
+            sendBtn.innerHTML = `<span>⏳ Sending SMS to ${phoneInput}...</span>`;
+
+            const tier = getDiscountTier(gameState.score);
+            const randomDigits = Math.floor(1000 + Math.random() * 9000);
+            const generatedCode = `${tier.prefix}-${randomDigits}`;
+
+            const smsMessage = `Congrats ${nameInput}! You won ${tier.percent}% OFF at Aribah's Kitchen (${orderType}). Coupon: ${generatedCode}. Valid 24h. Show SMS at Farmgate/Nakhalpara or inbox us!`;
+            latestClaimedSmsText = smsMessage;
+
+            // Attempt live SMS Gateway API dispatch if configured
+            if (SMS_CONFIG.enabled && SMS_CONFIG.apiKey) {
+                try {
+                    const bdNumber = '88' + phoneInput;
+                    const queryUrl = `${SMS_CONFIG.apiUrl}?api_key=${encodeURIComponent(SMS_CONFIG.apiKey)}&type=text&number=${bdNumber}&senderid=${encodeURIComponent(SMS_CONFIG.senderId)}&message=${encodeURIComponent(smsMessage)}`;
+                    await fetch(queryUrl, { mode: 'no-cors' });
+                } catch (err) {
+                    console.warn('SMS Gateway request fallback:', err);
+                }
+            } else {
+                // Realistic network delay for Sandbox/Demo SMS simulation
+                await new Promise(resolve => setTimeout(resolve, 1100));
+            }
+
+            // Save Lead to localStorage for Restaurant Owner CSV Export
+            saveCustomerLead({
+                name: nameInput,
+                phone: phoneInput,
+                score: gameState.score,
+                discount: `${tier.percent}%`,
+                orderType,
+                code: generatedCode,
+                deviceFp: getDeviceFingerprint(),
+                timestamp: new Date().toLocaleString('en-BD')
+            });
+
+            sfx.milestone();
+            sendBtn.disabled = false;
+            sendBtn.innerHTML = `<span>📲 মোবাইলে SMS-এ কুপন পাঠান</span>`;
+
+            // Show SMS Sent confirmation WITHOUT showing the code on screen
+            document.getElementById('sms-target-phone').textContent = phoneInput;
+            document.getElementById('sms-discount-badge').textContent = `${tier.percent}% OFF`;
+            document.getElementById('simulated-sms-body').textContent = smsMessage;
+
+            document.getElementById('claim-form-box').classList.add('hidden');
+            document.getElementById('sms-sent-box').classList.remove('hidden');
+        }
+
+        function toggleSimulatedSmsPreview() {
+            document.getElementById('simulated-sms-preview').classList.toggle('hidden');
+        }
+
+        function saveCustomerLead(leadRecord) {
+            try {
+                const existing = JSON.parse(localStorage.getItem(STORAGE_KEYS.LEADS_DB) || '[]');
+                existing.push(leadRecord);
+                localStorage.setItem(STORAGE_KEYS.LEADS_DB, JSON.stringify(existing));
+            } catch (e) {}
+        }
+
+        // --- 12. HIDDEN OWNER / DEMO PANEL (5-TAP LOGO TRIGGER) ---
+        let logoTapCount = 0;
+        let logoTapTimer = null;
+
+        function handleLogoTap() {
+            logoTapCount++;
+            clearTimeout(logoTapTimer);
+            logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 1600);
+
+            if (logoTapCount >= 5) {
+                logoTapCount = 0;
+                openAdminModal();
+            }
+        }
+
+        function openAdminModal() {
+            document.getElementById('admin-pin-input').value = '';
+            document.getElementById('admin-pin-error').classList.add('hidden');
+            document.getElementById('admin-pin-gate').classList.remove('hidden');
+            document.getElementById('admin-unlocked-controls').classList.add('hidden');
+            document.getElementById('admin-modal').classList.remove('hidden');
+        }
+
+        function closeAdminModal() {
+            document.getElementById('admin-modal').classList.add('hidden');
+        }
+
+        function verifyAdminPin() {
+            const entered = document.getElementById('admin-pin-input').value.trim();
+            if (entered === SMS_CONFIG.adminPin) {
+                document.getElementById('admin-pin-gate').classList.add('hidden');
+                document.getElementById('admin-unlocked-controls').classList.remove('hidden');
+                const leads = JSON.parse(localStorage.getItem(STORAGE_KEYS.LEADS_DB) || '[]');
+                document.getElementById('admin-lead-count').textContent = `${leads.length} জন`;
+            } else {
+                document.getElementById('admin-pin-error').classList.remove('hidden');
+            }
+        }
+
+        function resetDeviceCooldown() {
+            localStorage.removeItem(STORAGE_KEYS.LAST_PLAYED_TS);
+            localStorage.removeItem(STORAGE_KEYS.LAST_SCORE);
+            closeAdminModal();
+            showScreen('screen-start');
+        }
+
+        function exportLeadsCSV() {
+            const leads = JSON.parse(localStorage.getItem(STORAGE_KEYS.LEADS_DB) || '[]');
+            if (!leads.length) {
+                document.getElementById('admin-lead-count').textContent = '0 জন (কোনো ডাটা নেই)';
+                return;
+            }
+            const headers = ['Name', 'Phone', 'Score', 'Discount', 'OrderType', 'CouponCode', 'DeviceID', 'Timestamp'];
+            const rows = leads.map(l => [
+                `"${(l.name || '').replace(/"/g, '""')}"`,
+                `"${l.phone}"`,
+                l.score,
+                `"${l.discount}"`,
+                `"${l.orderType}"`,
+                `"${l.code}"`,
+                `"${l.deviceFp}"`,
+                `"${l.timestamp}"`
+            ].join(','));
+
+            const csvContent = 'data:text/csv;charset=utf-8,' + [headers.join(','), ...rows].join('\n');
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement('a');
+            link.setAttribute('href', encodedUri);
+            link.setAttribute('download', `Aribahs_Kitchen_Leads_${new Date().toISOString().slice(0, 10)}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        // Initialize lock state on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            getDeviceFingerprint();
+            refreshHomeLockState();
+        });
+    </script>
+</body>
+</html>
