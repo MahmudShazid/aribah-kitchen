@@ -171,49 +171,87 @@
         </header>
 
         <!-- ==================== SCREEN 1: HOME & MODE SELECT ==================== -->
-        <div id="screen-start" class="flex-1 flex flex-col justify-between p-4 overflow-y-auto space-y-3">
-            <!-- Hero Header -->
-            <div class="text-center space-y-1">
-                <div class="inline-block px-3 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[11px] font-bold">
-                    🎮 Mini-Game Challenge • Farmgate & Nakhalpara
+        <div id="screen-start" class="flex-1 flex flex-col justify-between p-4 overflow-y-auto space-y-3 relative">
+            <!-- Subtle Floating Food Watermarks -->
+            <div class="pointer-events-none absolute top-4 left-4 text-2xl opacity-15 -rotate-12">🍔</div>
+            <div class="pointer-events-none absolute top-6 right-5 text-2xl opacity-15 rotate-12">🍕</div>
+            <div class="pointer-events-none absolute bottom-20 left-3 text-xl opacity-10 rotate-12">🍲</div>
+            <div class="pointer-events-none absolute bottom-24 right-4 text-xl opacity-10 -rotate-12">🍱</div>
+
+            <!-- Creative Signature Brand Logo Header -->
+            <div class="flex flex-col items-center text-center z-10">
+                <div class="relative flex flex-col items-center">
+                    <div class="absolute -inset-2 bg-amber-500/20 blur-xl rounded-full pointer-events-none"></div>
+                    <svg class="w-28 h-20 drop-shadow-lg logo-flame relative z-10" viewBox="0 0 260 195" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M98 102C72 86 74 52 96 26C94 44 104 52 110 42C116 32 118 14 126 8C124 28 138 38 144 26C152 44 166 64 152 94C144 108 116 112 98 102Z" fill="#FF5722"/>
+                        <path d="M104 102C86 88 88 64 104 46C104 58 112 64 118 54C124 44 128 34 132 30C132 46 142 54 146 46C150 62 154 82 142 98C132 108 114 108 104 102Z" fill="#FF8F00"/>
+                        <path d="M110 100C98 90 100 74 112 62C114 72 120 74 124 66C130 58 134 68 136 78C138 90 128 102 110 100Z" fill="#FFD166"/>
+                        <g transform="rotate(-14 130 98)">
+                            <rect x="164" y="84" width="54" height="13" rx="6.5" fill="#F5A623" stroke="#C47808" stroke-width="2"/>
+                            <circle cx="208" cy="90.5" r="3" fill="#4A154B"/>
+                            <path d="M78 88H168C168 115 148 130 123 130C98 130 78 115 78 88Z" fill="#F5A623" stroke="#C47808" stroke-width="2.5"/>
+                            <ellipse cx="123" cy="88" rx="45" ry="12" fill="#8D4E09" stroke="#FFD166" stroke-width="2.5"/>
+                            <path d="M88 86C84 72 86 58 94 54C96 66 102 74 112 80C122 86 138 86 150 82C154 76 156 68 160 66C162 76 158 88 148 92C132 98 102 96 88 86Z" fill="#FFFFFF"/>
+                        </g>
+                        <text x="130" y="160" text-anchor="middle" fill="#FFFFFF" font-family="'Pacifico', cursive" font-size="38">Aribah’s</text>
+                        <text x="130" y="186" text-anchor="middle" fill="#F5A623" font-family="'Poppins', sans-serif" font-weight="800" font-size="19" letter-spacing="6">KITCHEN</text>
+                    </svg>
                 </div>
-                <h1 class="text-2xl font-black font-display text-white leading-tight">
-                    খেলুন আর জিতুন <span class="text-amber-400">১৫% পর্যন্ত ছাড়!</span>
+
+                <div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-gradient-to-r from-amber-500/25 to-orange-500/25 border border-amber-400/50 text-amber-300 text-[11px] font-bold mt-1">
+                    <span>🔥</span>
+                    <span>Farmgate & Nakhalpara Food Rush</span>
+                </div>
+                <h1 class="text-[22px] font-black font-display text-white leading-tight mt-1">
+                    খেলুন আর জিতুন <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-yellow-200 to-orange-400">১৫% পর্যন্ত ছাড়!</span>
                 </h1>
-                <p class="text-xs text-white/75">
-                    ১০০ পয়েন্টে <strong>৫%</strong>, ২০০ পয়েন্টে <strong>১০%</strong> এবং ৩০০ পয়েন্টে <strong>১৫% ডিসকাউন্ট</strong>!
-                </p>
+            </div>
+
+            <!-- Creative Discount Tier Pills -->
+            <div class="grid grid-cols-3 gap-1.5 bg-black/40 border border-amber-400/30 rounded-2xl p-2 text-center z-10">
+                <div class="bg-white/5 rounded-xl py-1 px-1 border border-white/10">
+                    <div class="text-[10px] text-amber-200 font-semibold">১০০ পয়েন্ট</div>
+                    <div class="text-sm font-black text-green-400 font-display">5% OFF</div>
+                </div>
+                <div class="bg-white/10 rounded-xl py-1 px-1 border border-orange-400/40">
+                    <div class="text-[10px] text-orange-200 font-semibold">২০০ পয়েন্ট</div>
+                    <div class="text-sm font-black text-orange-400 font-display">10% OFF</div>
+                </div>
+                <div class="bg-gradient-to-b from-amber-500/30 to-red-500/30 rounded-xl py-1 px-1 border border-yellow-300/60">
+                    <div class="text-[10px] text-yellow-200 font-semibold">৩০০ পয়েন্ট</div>
+                    <div class="text-sm font-black text-yellow-300 font-display">15% OFF</div>
+                </div>
             </div>
 
             <!-- Dual Mode Selector (Shown when unlocked) -->
-            <div id="home-active-controls" class="space-y-3">
+            <div id="home-active-controls" class="space-y-2.5 z-10">
                 <div>
-                    <p class="text-xs font-bold text-amber-200/90 mb-2 text-center">আপনার পছন্দের গেম মোড সিলেক্ট করুন (Hard Mode):</p>
+                    <p class="text-[11px] font-bold text-amber-200/90 mb-1.5 text-center">আপনার পছন্দের গেম মোড বেছে নিন:</p>
                     <div class="grid grid-cols-2 gap-2.5">
                         <!-- Mode 1: Food Catcher -->
-                        <button id="select-mode-catcher" onclick="selectGameMode('catcher')" class="mode-card active rounded-2xl p-3 text-left flex flex-col justify-between cursor-pointer">
+                        <button id="select-mode-catcher" onclick="selectGameMode('catcher')" class="mode-card active rounded-2xl p-2.5 text-left flex flex-col justify-between cursor-pointer">
                             <div class="flex items-center justify-between mb-1">
                                 <span class="text-2xl">🍳</span>
-                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-400 text-purple-950">CHEF MODE</span>
+                                <span class="text-[9px] font-extrabold px-2 py-0.5 rounded-full bg-amber-400 text-purple-950">CHEF MODE</span>
                             </div>
                             <div class="font-display font-bold text-sm text-white">Catch & Sizzle</div>
-                            <p class="text-[11px] text-white/75 leading-snug mt-0.5">দ্রুত পড়া খাবার ধরুন! বোমা (-২❤️) ও ছুরি থেকে সাবধান।</p>
+                            <p class="text-[10px] text-white/75 leading-snug mt-0.5">প্যান সরিয়ে খাবার ধরুন! বোমা (-২❤️) থেকে সাবধান।</p>
                         </button>
 
                         <!-- Mode 2: Kitchen Runner -->
-                        <button id="select-mode-runner" onclick="selectGameMode('runner')" class="mode-card rounded-2xl p-3 text-left flex flex-col justify-between cursor-pointer">
+                        <button id="select-mode-runner" onclick="selectGameMode('runner')" class="mode-card rounded-2xl p-2.5 text-left flex flex-col justify-between cursor-pointer">
                             <div class="flex items-center justify-between mb-1">
                                 <span class="text-2xl">🛵</span>
-                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-orange-500 text-white">RIDER MODE</span>
+                                <span class="text-[9px] font-extrabold px-2 py-0.5 rounded-full bg-orange-500 text-white">RIDER MODE</span>
                             </div>
                             <div class="font-display font-bold text-sm text-white">Farmgate Rush</div>
-                            <p class="text-[11px] text-white/75 leading-snug mt-0.5">সিঙ্গেল ও ডাবল জাম্প দিয়ে বাধা পেরিয়ে খাবার সংগ্রহ করুন!</p>
+                            <p class="text-[10px] text-white/75 leading-snug mt-0.5">ডাবল জাম্প দিয়ে বাধা পেরিয়ে খাবার সংগ্রহ করুন!</p>
                         </button>
                     </div>
                 </div>
 
                 <!-- Point Guide Mini Legend -->
-                <div class="flex items-center justify-around bg-black/30 rounded-xl py-2 px-2 text-[11px] border border-white/10">
+                <div class="flex items-center justify-around bg-black/35 rounded-xl py-1.5 px-2 text-[11px] border border-white/10">
                     <span>🍔 +5</span>
                     <span>🍕 +6</span>
                     <span>🍲 +8</span>
@@ -222,8 +260,8 @@
                 </div>
 
                 <!-- Start Button -->
-                <button id="btn-start-game" onclick="startGame()" class="btn-gold w-full py-3.5 rounded-2xl font-display font-extrabold text-lg tracking-wide flex items-center justify-center gap-2 cursor-pointer">
-                    <span>গেম শুরু করুন</span>
+                <button id="btn-start-game" onclick="startGame()" class="btn-gold w-full py-3.5 rounded-2xl font-display font-extrabold text-base tracking-wide flex items-center justify-center gap-2 cursor-pointer shadow-xl">
+                    <span>🎮 গেম শুরু করুন</span>
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
                     </svg>
@@ -246,59 +284,65 @@
                     গত খেলার স্কোর: 0 পয়েন্ট
                 </div>
             </div>
+
+            <!-- 7-Day Trial Expired Lock Overlay (Automatically triggers after 7 days) -->
+            <div id="trial-expired-box" class="hidden glass-card rounded-2xl p-5 text-center space-y-3 border-2 border-amber-400/70 bg-black/75">
+                <div class="text-4xl">⏳</div>
+                <div class="inline-block px-3 py-1 rounded-full bg-amber-500/25 border border-amber-400 text-amber-300 text-xs font-extrabold uppercase tracking-wider">
+                    7-Day Free Trial Ended
+                </div>
+                <h3 class="text-lg font-extrabold text-white">ফ্রি ট্রায়াল মেয়াদ শেষ হয়েছে</h3>
+                <p class="text-xs text-white/85 leading-relaxed">
+                    <strong>Aribah's Kitchen</strong>-এর ৭ দিনের প্রমোশনাল ট্রায়াল সম্পন্ন হয়েছে। পূর্ণ ভার্সন ও আনলিমিটেড কাস্টমার ক্যাম্পেইন চালু রাখতে ডেভেলপারের সাথে যোগাযোগ করুন।
+                </p>
+                <div class="bg-black/60 border border-white/15 rounded-xl p-2.5 text-[11px] text-amber-200 font-semibold">
+                    📞 Contact Developer to Activate Full License
+                </div>
+            </div>
         </div>
 
-        <!-- ==================== SCREEN 2: ACTIVE GAMEPLAY CANVAS ==================== -->
-        <div id="screen-game" class="hidden flex-1 relative flex flex-col overflow-hidden">
-            
-            <!-- Top HUD Overlay -->
-            <div class="absolute top-0 left-0 right-0 z-10 p-3 pointer-events-none flex flex-col gap-2">
+        <!-- ==================== SCREEN 2: ACTIVE GAMEPLAY ==================== -->
+        <div id="screen-game" class="hidden flex-1 flex flex-col relative overflow-hidden">
+            <!-- Top HUD Bar -->
+            <div class="px-3.5 py-2 bg-black/45 border-b border-white/10 z-10 space-y-1.5 shrink-0">
                 <div class="flex items-center justify-between">
-                    <!-- Score & Combo -->
-                    <div class="bg-black/55 backdrop-blur-md border border-amber-400/40 rounded-2xl px-3.5 py-1.5 flex items-center gap-3">
-                        <div>
-                            <div class="text-[10px] uppercase tracking-wider text-amber-300 font-bold">SCORE</div>
-                            <div id="hud-score" class="text-2xl font-black font-display text-white leading-none">0</div>
+                    <div class="flex items-center gap-2">
+                        <div class="bg-amber-400/20 border border-amber-400/50 px-2.5 py-0.5 rounded-lg">
+                            <span class="text-[10px] text-amber-200 block leading-none">SCORE</span>
+                            <span id="hud-score" class="text-lg font-black font-display text-amber-400 leading-tight">0</span>
                         </div>
-                        <div id="hud-combo-badge" class="hidden px-2 py-0.5 rounded-lg bg-gradient-to-r from-orange-500 to-red-600 text-xs font-extrabold text-white animate-bounce">
-                            2x COMBO!
-                        </div>
+                        <span id="hud-combo-badge" class="hidden px-2 py-0.5 rounded-full bg-orange-500 text-white text-[11px] font-extrabold animate-bounce">
+                            1.5x COMBO!
+                        </span>
                     </div>
 
-                    <!-- Speed / Level Indicator -->
-                    <div class="bg-black/55 backdrop-blur-md border border-white/15 rounded-xl px-2.5 py-1 text-center">
-                        <div class="text-[9px] text-white/70 uppercase font-bold">SPEED</div>
-                        <div id="hud-level" class="text-xs font-extrabold text-amber-400">LVL 1</div>
-                    </div>
-
-                    <!-- Lives (3 Hearts) -->
-                    <div class="bg-black/55 backdrop-blur-md border border-red-400/30 rounded-2xl px-3 py-1.5 flex items-center gap-1" id="hud-lives">
-                        <span class="text-lg">❤️</span>
-                        <span class="text-lg">❤️</span>
-                        <span class="text-lg">❤️</span>
+                    <div class="flex items-center gap-2">
+                        <span id="hud-level" class="text-[11px] font-bold px-2 py-0.5 rounded bg-white/10 text-amber-200">LVL 1</span>
+                        <div id="hud-lives" class="flex items-center gap-0.5 text-base">
+                            <span>❤️</span><span>❤️</span><span>❤️</span>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Live Discount Milestone Progress Bar -->
-                <div class="bg-black/60 backdrop-blur-sm rounded-full p-1 border border-white/15">
-                    <div class="relative h-3.5 w-full bg-white/10 rounded-full overflow-hidden">
-                        <div id="hud-progress-bar" class="h-full bg-gradient-to-r from-amber-400 via-orange-500 to-red-500 transition-all duration-200 rounded-full" style="width: 0%;"></div>
-                        <div class="absolute top-0 bottom-0 left-[33.3%] w-0.5 bg-white/60"></div>
-                        <div class="absolute top-0 bottom-0 left-[66.6%] w-0.5 bg-white/60"></div>
+                <!-- Discount Milestone Progress Bar -->
+                <div class="space-y-0.5">
+                    <div class="flex justify-between text-[10px] font-bold">
+                        <span id="tier-label-100" class="text-amber-300/80">100pt (5%)</span>
+                        <span id="tier-label-200" class="text-orange-300/80">200pt (10%)</span>
+                        <span id="tier-label-300" class="text-yellow-300/80">300pt (15%)</span>
                     </div>
-                    <div class="flex justify-between text-[10px] font-bold px-1.5 mt-0.5">
-                        <span id="tier-label-0" class="text-white/60">0</span>
-                        <span id="tier-label-100" class="text-amber-300/80">100 (5%)</span>
-                        <span id="tier-label-200" class="text-orange-300/80">200 (10%)</span>
-                        <span id="tier-label-300" class="text-yellow-300/90">300 (15%)</span>
+                    <div class="w-full h-2 bg-black/60 rounded-full overflow-hidden border border-white/15 relative">
+                        <div id="hud-progress-bar" class="h-full bg-gradient-to-r from-amber-400 via-orange-500 to-yellow-300 transition-all duration-200" style="width: 0%"></div>
+                        <div class="absolute top-0 bottom-0 left-[33.3%] w-[1.5px] bg-white/40"></div>
+                        <div class="absolute top-0 bottom-0 left-[66.6%] w-[1.5px] bg-white/40"></div>
                     </div>
                 </div>
             </div>
 
-            <!-- Interactive HTML5 Canvas -->
-            <div id="canvas-wrapper" class="flex-1 w-full h-full relative">
+            <!-- Interactive Game Canvas Container -->
+            <div id="canvas-wrapper" class="flex-1 relative w-full h-full overflow-hidden">
                 <canvas id="game-canvas"></canvas>
-                <div id="control-hint" class="absolute bottom-6 left-1/2 -translate-x-1/2 bg-black/75 border border-amber-400/50 text-amber-200 text-xs font-bold px-4 py-1.5 rounded-full whitespace-nowrap pointer-events-none transition-opacity duration-500">
+                <div id="control-hint" class="pointer-events-none absolute bottom-16 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full bg-black/75 border border-amber-400/50 text-amber-200 text-xs font-bold whitespace-nowrap shadow-lg transition-opacity duration-500">
                     👈 আঙুল দিয়ে স্লাইড করে প্যান সরান 👉
                 </div>
             </div>
@@ -432,6 +476,10 @@
                     <button onclick="resetDeviceCooldown()" class="btn-fire w-full py-2.5 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer">
                         <span>🔄 Reset 24h Cooldown (Demo Mode)</span>
                     </button>
+
+                    <button onclick="toggleFullLicense()" id="btn-toggle-license" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-purple-950 font-extrabold text-xs flex items-center justify-center gap-1.5 cursor-pointer">
+                        <span>👑 Activate Full Lifetime License</span>
+                    </button>
                 </div>
             </div>
         </div>
@@ -460,9 +508,13 @@
             LAST_PLAYED_TS: 'aribah_last_played_ts_v2',
             LAST_SCORE: 'aribah_last_score_v2',
             DEVICE_FP: 'aribah_device_fp_v2',
-            LEADS_DB: 'aribah_customer_leads_v2'
+            LEADS_DB: 'aribah_customer_leads_v2',
+            TRIAL_START_TS: 'aribah_trial_start_ts_v1',
+            FULL_LICENSE: 'aribah_full_license_active_v1'
         };
 
+        // Set fixed Trial Expiry Date (7 days from today: Dec 8, 2026) so it locks globally across all devices
+        const TRIAL_EXPIRY_TIMESTAMP = new Date('2026-12-08T23:59:59+06:00').getTime();
         const COOLDOWN_MS = 24 * 60 * 60 * 1000; // 24 Hours in milliseconds
 
         // Generate & persist lightweight browser fingerprint alongside localStorage
@@ -628,9 +680,9 @@
 
         // Check if device is currently locked under 24-hour cooldown
         function getRemainingCooldownMs() {
-            const lastTs = parseInt(localStorage.getItem(STORAGE_KEYS.LAST_PLAYED_TS) || '0', 10);
-            if (!lastTs) return 0;
-            const elapsed = Date.now() - lastTs;
+            const lastPlayed = parseInt(localStorage.getItem(STORAGE_KEYS.LAST_PLAYED_TS) || '0', 10);
+            if (!lastPlayed) return 0;
+            const elapsed = Date.now() - lastPlayed;
             return Math.max(0, COOLDOWN_MS - elapsed);
         }
 
@@ -639,18 +691,33 @@
             const hrs = Math.floor(totalSec / 3600);
             const mins = Math.floor((totalSec % 3600) / 60);
             const secs = totalSec % 60;
-            return `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+            return [hrs, mins, secs].map(v => String(v).padStart(2, '0')).join(':');
+        }
+
+        function isTrialExpired() {
+            if (localStorage.getItem(STORAGE_KEYS.FULL_LICENSE) === 'true') return false;
+            return Date.now() > TRIAL_EXPIRY_TIMESTAMP;
         }
 
         function refreshHomeLockState() {
             const remaining = getRemainingCooldownMs();
             const activeControls = document.getElementById('home-active-controls');
             const cooldownBox = document.getElementById('home-cooldown-box');
+            const trialExpiredBox = document.getElementById('trial-expired-box');
 
             if (cooldownIntervalId) {
                 clearInterval(cooldownIntervalId);
                 cooldownIntervalId = null;
             }
+
+            if (isTrialExpired()) {
+                activeControls.classList.add('hidden');
+                cooldownBox.classList.add('hidden');
+                trialExpiredBox.classList.remove('hidden');
+                return;
+            }
+
+            trialExpiredBox.classList.add('hidden');
 
             if (remaining > 0) {
                 activeControls.classList.add('hidden');
@@ -731,8 +798,8 @@
 
         // --- 4. START & INITIALIZE GAME ---
         function startGame() {
-            // Enforce strict 24-hour lock before allowing start
-            if (getRemainingCooldownMs() > 0) {
+            // Enforce 7-day trial lock & 24-hour device cooldown before allowing start
+            if (isTrialExpired() || getRemainingCooldownMs() > 0) {
                 refreshHomeLockState();
                 return;
             }
@@ -1674,12 +1741,21 @@
             showScreen('screen-start');
         }
 
+        function toggleFullLicense() {
+            const isCurrentlyActive = localStorage.getItem(STORAGE_KEYS.FULL_LICENSE) === 'true';
+            if (isCurrentlyActive) {
+                localStorage.removeItem(STORAGE_KEYS.FULL_LICENSE);
+            } else {
+                localStorage.setItem(STORAGE_KEYS.FULL_LICENSE, 'true');
+            }
+            closeAdminModal();
+            showScreen('screen-start');
+        }
+
         function exportLeadsCSV() {
             const leads = JSON.parse(localStorage.getItem(STORAGE_KEYS.LEADS_DB) || '[]');
-            if (!leads.length) {
-                document.getElementById('admin-lead-count').textContent = '0 জন (কোনো ডাটা নেই)';
-                return;
-            }
+            if (leads.length === 0) return;
+
             const headers = ['Name', 'Phone', 'Score', 'Discount', 'OrderType', 'CouponCode', 'DeviceID', 'Timestamp'];
             const rows = leads.map(l => [
                 `"${(l.name || '').replace(/"/g, '""')}"`,
