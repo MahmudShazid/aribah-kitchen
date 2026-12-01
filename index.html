@@ -181,28 +181,39 @@
             <!-- Creative Signature Brand Logo Header -->
             <div class="flex flex-col items-center text-center z-10">
                 <div class="relative flex flex-col items-center">
-                    <div class="absolute -inset-2 bg-amber-500/20 blur-xl rounded-full pointer-events-none"></div>
-                    <svg class="w-28 h-20 drop-shadow-lg logo-flame relative z-10" viewBox="0 0 260 195" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M98 102C72 86 74 52 96 26C94 44 104 52 110 42C116 32 118 14 126 8C124 28 138 38 144 26C152 44 166 64 152 94C144 108 116 112 98 102Z" fill="#FF5722"/>
-                        <path d="M104 102C86 88 88 64 104 46C104 58 112 64 118 54C124 44 128 34 132 30C132 46 142 54 146 46C150 62 154 82 142 98C132 108 114 108 104 102Z" fill="#FF8F00"/>
-                        <path d="M110 100C98 90 100 74 112 62C114 72 120 74 124 66C130 58 134 68 136 78C138 90 128 102 110 100Z" fill="#FFD166"/>
-                        <g transform="rotate(-14 130 98)">
-                            <rect x="164" y="84" width="54" height="13" rx="6.5" fill="#F5A623" stroke="#C47808" stroke-width="2"/>
-                            <circle cx="208" cy="90.5" r="3" fill="#4A154B"/>
-                            <path d="M78 88H168C168 115 148 130 123 130C98 130 78 115 78 88Z" fill="#F5A623" stroke="#C47808" stroke-width="2.5"/>
-                            <ellipse cx="123" cy="88" rx="45" ry="12" fill="#8D4E09" stroke="#FFD166" stroke-width="2.5"/>
-                            <path d="M88 86C84 72 86 58 94 54C96 66 102 74 112 80C122 86 138 86 150 82C154 76 156 68 160 66C162 76 158 88 148 92C132 98 102 96 88 86Z" fill="#FFFFFF"/>
+                    <div class="absolute -inset-3 bg-amber-500/25 blur-2xl rounded-full pointer-events-none"></div>
+                    <svg class="w-48 h-32 drop-shadow-[0_6px_14px_rgba(0,0,0,0.65)] logo-flame relative z-10" viewBox="0 0 300 215" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <filter id="logoShadow" x="-10%" y="-10%" width="120%" height="125%">
+                                <feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#1A0526" flood-opacity="0.9"/>
+                            </filter>
+                        </defs>
+                        <!-- Flaming Pan Illustration -->
+                        <path d="M114 106C86 88 88 52 112 24C110 43 121 52 127 41C133 30 135 11 144 5C142 26 157 37 163 24C172 43 187 65 172 97C163 112 133 116 114 106Z" fill="#FF5722"/>
+                        <path d="M120 106C101 91 103 65 120 46C120 59 129 65 135 55C142 44 146 33 150 29C150 46 161 55 165 46C170 63 174 84 161 101C150 112 131 112 120 106Z" fill="#FF8F00"/>
+                        <path d="M127 104C114 93 116 76 129 63C131 74 138 76 142 67C148 59 153 69 155 80C157 93 146 106 127 104Z" fill="#FFD166"/>
+                        <g transform="rotate(-14 148 102)">
+                            <rect x="184" y="87" width="58" height="14" rx="7" fill="#F5A623" stroke="#C47808" stroke-width="2.2"/>
+                            <circle cx="231" cy="94" r="3.2" fill="#4A154B"/>
+                            <path d="M92 91H188C188 120 167 136 140 136C113 136 92 120 92 91Z" fill="#F5A623" stroke="#C47808" stroke-width="2.5"/>
+                            <ellipse cx="140" cy="91" rx="48" ry="13" fill="#8D4E09" stroke="#FFD166" stroke-width="2.5"/>
+                            <path d="M103 89C99 74 101 59 109 55C111 68 118 76 128 83C139 89 156 89 169 85C173 78 175 70 180 68C182 78 178 91 167 95C150 102 118 100 103 89Z" fill="#FFFFFF"/>
                         </g>
-                        <text x="130" y="160" text-anchor="middle" fill="#FFFFFF" font-family="'Pacifico', cursive" font-size="38">Aribah’s</text>
-                        <text x="130" y="186" text-anchor="middle" fill="#F5A623" font-family="'Poppins', sans-serif" font-weight="800" font-size="19" letter-spacing="6">KITCHEN</text>
+                        <!-- Authentic Script Wordmark with Crisp Outline & Shadow -->
+                        <g filter="url(#logoShadow)">
+                            <text x="150" y="168" text-anchor="middle" stroke="#240B36" stroke-width="6" stroke-linejoin="round" font-family="'Pacifico', cursive" font-size="46">Aribah’s</text>
+                            <text x="150" y="168" text-anchor="middle" fill="#FFFFFF" font-family="'Pacifico', cursive" font-size="46">Aribah’s</text>
+                            <text x="150" y="198" text-anchor="middle" stroke="#240B36" stroke-width="4.5" stroke-linejoin="round" font-family="'Poppins', sans-serif" font-weight="900" font-size="22" letter-spacing="7">KITCHEN</text>
+                            <text x="150" y="198" text-anchor="middle" fill="#F5A623" font-family="'Poppins', sans-serif" font-weight="900" font-size="22" letter-spacing="7">KITCHEN</text>
+                        </g>
                     </svg>
                 </div>
 
-                <div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-gradient-to-r from-amber-500/25 to-orange-500/25 border border-amber-400/50 text-amber-300 text-[11px] font-bold mt-1">
+                <div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-gradient-to-r from-amber-500/25 to-orange-500/25 border border-amber-400/50 text-amber-300 text-[11px] font-bold">
                     <span>🔥</span>
                     <span>Farmgate & Nakhalpara Food Rush</span>
                 </div>
-                <h1 class="text-[22px] font-black font-display text-white leading-tight mt-1">
+                <h1 class="text-[21px] font-black font-display text-white leading-tight mt-0.5">
                     খেলুন আর জিতুন <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-yellow-200 to-orange-400">১৫% পর্যন্ত ছাড়!</span>
                 </h1>
             </div>
@@ -224,9 +235,14 @@
             </div>
 
             <!-- Dual Mode Selector (Shown when unlocked) -->
-            <div id="home-active-controls" class="space-y-2.5 z-10">
+            <div id="home-active-controls" class="space-y-2 z-10">
+                <div class="flex items-center justify-between px-1">
+                    <p class="text-[11px] font-bold text-amber-200/90">পছন্দের গেম মোড বেছে নিন:</p>
+                    <span id="chances-remaining-badge" class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-[10px] font-extrabold">
+                        🎯 আজকের সুযোগ: ২/২ বার
+                    </span>
+                </div>
                 <div>
-                    <p class="text-[11px] font-bold text-amber-200/90 mb-1.5 text-center">আপনার পছন্দের গেম মোড বেছে নিন:</p>
                     <div class="grid grid-cols-2 gap-2.5">
                         <!-- Mode 1: Food Catcher -->
                         <button id="select-mode-catcher" onclick="selectGameMode('catcher')" class="mode-card active rounded-2xl p-2.5 text-left flex flex-col justify-between cursor-pointer">
@@ -268,13 +284,13 @@
                 </button>
             </div>
 
-            <!-- 24-Hour Cooldown Lock Panel (Shown if played within last 24h) -->
+            <!-- 24-Hour Cooldown Lock Panel (Shown after 2 plays within 24h) -->
             <div id="home-cooldown-box" class="hidden glass-card rounded-2xl p-4 text-center space-y-2.5 border-2 border-red-400/50">
                 <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-500/20 border border-red-400/40 text-red-300 text-xs font-bold">
-                    <span>🔒 ২৪ ঘণ্টার লিমিট শেষ হয়েছে</span>
+                    <span>🔒 ২৪ ঘণ্টার ২টি সুযোগই শেষ হয়েছে</span>
                 </div>
                 <p class="text-xs text-white/85 leading-relaxed">
-                    ফেয়ার-প্লে নীতির কারণে প্রতিটি মোবাইল থেকে ২৪ ঘণ্টায় মাত্র <strong>১ বার</strong> খেলার সুযোগ রয়েছে। পরবর্তী খেলার সময় বাকি:
+                    ফেয়ার-প্লে নীতির কারণে প্রতিটি মোবাইল থেকে ২৪ ঘণ্টায় সর্বোচ্চ <strong>২ বার</strong> খেলার সুযোগ রয়েছে। পরবর্তী খেলার সময় বাকি:
                 </p>
                 <div class="bg-black/50 border border-amber-400/40 rounded-xl py-2.5 px-4">
                     <div class="text-[10px] uppercase tracking-widest text-amber-300/80 font-bold">NEXT PLAY AVAILABLE IN</div>
@@ -433,13 +449,16 @@
             <!-- CASE C: DID NOT REACH 100 POINTS -->
             <div id="try-again-box" class="hidden glass-card rounded-2xl p-4 text-center space-y-2">
                 <div class="text-sm font-bold text-amber-300">ইশ! আর মাত্র <span id="points-needed-text" class="text-white underline">২০</span> পয়েন্ট হলেই ৫% ডিসকাউন্ট পেতেন!</div>
-                <p class="text-xs text-white/80 leading-relaxed">
-                    আপনার আজকের গেম সেশনটি সম্পন্ন হয়েছে। প্রতিটি মোবাইল থেকে ২৪ ঘণ্টায় একবারই খেলার সুযোগ থাকে—আগামীকাল আবার চেষ্টা করুন!
+                <p id="try-again-subtext" class="text-xs text-white/80 leading-relaxed">
+                    চিন্তা নেই! আপনার এখনো <strong>১টি বোনাস সুযোগ</strong> বাকি আছে। নিচের বাটনে চেপে আবার খেলুন!
                 </p>
             </div>
 
-            <!-- Bottom Action Buttons (Locked to Home Menu after play due to 24h cooldown) -->
-            <div class="mt-auto pt-1">
+            <!-- Bottom Action Buttons -->
+            <div class="mt-auto pt-1 space-y-2">
+                <button id="btn-play-second-chance" onclick="startGame()" class="hidden btn-gold w-full py-3 rounded-xl font-display font-extrabold text-sm tracking-wide cursor-pointer shadow-lg">
+                    🔄 ২য় ও শেষবার খেলুন (১টি সুযোগ বাকি)
+                </button>
                 <button onclick="backToMenu()" class="w-full py-3 rounded-xl bg-white/15 hover:bg-white/25 border border-amber-400/40 text-amber-200 font-bold text-sm cursor-pointer">
                     🏠 হোম স্ক্রিনে ফিরে যান
                 </button>
@@ -506,6 +525,7 @@
 
         const STORAGE_KEYS = {
             LAST_PLAYED_TS: 'aribah_last_played_ts_v2',
+            PLAY_COUNT_24H: 'aribah_play_count_24h_v1',
             LAST_SCORE: 'aribah_last_score_v2',
             DEVICE_FP: 'aribah_device_fp_v2',
             LEADS_DB: 'aribah_customer_leads_v2',
@@ -516,8 +536,7 @@
         // Set fixed Trial Expiry Date (7 days from today: Dec 8, 2026) so it locks globally across all devices
         const TRIAL_EXPIRY_TIMESTAMP = new Date('2026-12-08T23:59:59+06:00').getTime();
         const COOLDOWN_MS = 24 * 60 * 60 * 1000; // 24 Hours in milliseconds
-
-        // Generate & persist lightweight browser fingerprint alongside localStorage
+        const MAX_PLAYS_PER_24H = 2; // Allow 2 tries per 24 hours so first-time users can learn & improve
         function getDeviceFingerprint() {
             let fp = localStorage.getItem(STORAGE_KEYS.DEVICE_FP);
             if (!fp) {
@@ -660,30 +679,47 @@
             { id: 'burger', emoji: '🍔', label: 'Burger', points: 5, weight: 36, color: '#FFD166' },
             { id: 'pizza', emoji: '🍕', label: 'Pizza', points: 6, weight: 28, color: '#FF9F1C' },
             { id: 'biryani', emoji: '🍲', label: 'Biryani', points: 8, weight: 22, color: '#F5A623' },
-            { id: 'setmenu', emoji: '🍱', label: 'Set Menu', points: 10, weight: 14, color: '#4ADE80' }
+            { id: 'setmenu', emoji: '🍱', label: 'Set Menu', points: 10, weight: 14, color: '#FF5722' }
         ];
 
-        // Hazards: Bombs deal 2 hearts damage; Chili/Cleaver/Burnt Pan deal 1 heart damage
+        // Punishing Hazards (Bombs now cost 2 lives!)
         const HAZARD_CATALOG = [
-            { id: 'bomb', emoji: '💣', label: 'Bomb', damage: 2, color: '#EF4444' },
-            { id: 'chili', emoji: '🌶️', label: 'Extra Hot', damage: 1, color: '#F87171' },
-            { id: 'knife', emoji: '🔪', label: 'Cleaver', damage: 1, color: '#E2E8F0' },
-            { id: 'burnt', emoji: '🥘', label: 'Burnt Pan', damage: 1, color: '#94A3B8' }
+            { id: 'bomb', emoji: '💣', label: 'Bomb', damage: 2 },
+            { id: 'burnt', emoji: '🔥', label: 'Burnt Pan', damage: 1 },
+            { id: 'chili', emoji: '🌶️', label: 'Extreme Chili', damage: 1 }
         ];
 
         const RUNNER_OBSTACLES = [
-            { id: 'cone', emoji: '🚧', width: 32, height: 34, damage: 1 },
-            { id: 'fire', emoji: '🔥', width: 32, height: 36, damage: 1 },
-            { id: 'pothole', emoji: '🕳️', width: 34, height: 22, damage: 1 },
-            { id: 'crow', emoji: '🦅', width: 36, height: 26, flying: true, damage: 1 }
+            { id: 'cone', emoji: '🚧', width: 32, height: 34, flying: false, damage: 1 },
+            { id: 'box', emoji: '📦', width: 34, height: 34, flying: false, damage: 1 },
+            { id: 'bomb', emoji: '💣', width: 30, height: 30, flying: false, damage: 2 },
+            { id: 'crow', emoji: '🐦‍⬛', width: 32, height: 26, flying: true, damage: 1 }
         ];
 
-        // Check if device is currently locked under 24-hour cooldown
+        // Check remaining chances & cooldown window (2 plays allowed per 24 hours)
+        function getPlayStatus() {
+            const firstPlayTs = parseInt(localStorage.getItem(STORAGE_KEYS.LAST_PLAYED_TS) || '0', 10);
+            let playCount = parseInt(localStorage.getItem(STORAGE_KEYS.PLAY_COUNT_24H) || '0', 10);
+
+            if (!firstPlayTs) {
+                return { remainingPlays: MAX_PLAYS_PER_24H, cooldownMs: 0 };
+            }
+
+            const elapsed = Date.now() - firstPlayTs;
+            if (elapsed >= COOLDOWN_MS) {
+                // 24h window expired -> reset counter
+                localStorage.removeItem(STORAGE_KEYS.LAST_PLAYED_TS);
+                localStorage.removeItem(STORAGE_KEYS.PLAY_COUNT_24H);
+                return { remainingPlays: MAX_PLAYS_PER_24H, cooldownMs: 0 };
+            }
+
+            const remainingPlays = Math.max(0, MAX_PLAYS_PER_24H - playCount);
+            const cooldownMs = remainingPlays === 0 ? (COOLDOWN_MS - elapsed) : 0;
+            return { remainingPlays, cooldownMs };
+        }
+
         function getRemainingCooldownMs() {
-            const lastPlayed = parseInt(localStorage.getItem(STORAGE_KEYS.LAST_PLAYED_TS) || '0', 10);
-            if (!lastPlayed) return 0;
-            const elapsed = Date.now() - lastPlayed;
-            return Math.max(0, COOLDOWN_MS - elapsed);
+            return getPlayStatus().cooldownMs;
         }
 
         function formatDurationHHMMSS(ms) {
@@ -700,10 +736,12 @@
         }
 
         function refreshHomeLockState() {
-            const remaining = getRemainingCooldownMs();
+            const status = getPlayStatus();
+            const remaining = status.cooldownMs;
             const activeControls = document.getElementById('home-active-controls');
             const cooldownBox = document.getElementById('home-cooldown-box');
             const trialExpiredBox = document.getElementById('trial-expired-box');
+            const chancesBadge = document.getElementById('chances-remaining-badge');
 
             if (cooldownIntervalId) {
                 clearInterval(cooldownIntervalId);
@@ -718,6 +756,10 @@
             }
 
             trialExpiredBox.classList.add('hidden');
+
+            if (chancesBadge) {
+                chancesBadge.textContent = `🎯 আজকের সুযোগ: ${status.remainingPlays}/${MAX_PLAYS_PER_24H} বার`;
+            }
 
             if (remaining > 0) {
                 activeControls.classList.add('hidden');
@@ -1395,46 +1437,59 @@
                 ctx.lineTo(canvasWidth, groundY + 14);
                 ctx.stroke();
 
-                // Moving Road Dashes
-                ctx.strokeStyle = 'rgba(255, 209, 102, 0.35)';
+                // Moving Dashed Road Lines
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
                 ctx.lineWidth = 3;
-                ctx.setLineDash([24, 24]);
-                ctx.lineDashOffset = gameState.roadOffset;
-                ctx.beginPath();
-                ctx.moveTo(0, groundY + 38);
-                ctx.lineTo(canvasWidth, groundY + 38);
-                ctx.stroke();
-                ctx.setLineDash([]);
+                for (let x = -gameState.roadOffset; x < canvasWidth; x += 48) {
+                    ctx.beginPath();
+                    ctx.moveTo(x, groundY + 42);
+                    ctx.lineTo(x + 24, groundY + 42);
+                    ctx.stroke();
+                }
             }
 
-            // Draw Entities (Foods & Hazards with High-Contrast Badge Backing)
+            // Draw Entities (Foods & Hazards)
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
             gameState.entities.forEach(ent => {
                 ctx.save();
                 ctx.translate(ent.x, ent.y);
 
-                // Crisp circular badge behind emoji so icons pop clearly against dark background
-                const badgeRadius = ent.type === 'food' ? 25 : 23;
-                ctx.beginPath();
-                ctx.arc(0, 0, badgeRadius, 0, Math.PI * 2);
-                if (ent.type === 'food') {
-                    ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
-                    ctx.fill();
-                    ctx.lineWidth = 3;
-                    ctx.strokeStyle = ent.foodData.color;
-                    ctx.stroke();
+                if (selectedMode === 'catcher') {
+                    // Crisp circular badge behind falling food/hazards so icons pop clearly
+                    const badgeRadius = ent.type === 'food' ? 25 : 23;
+                    ctx.beginPath();
+                    ctx.arc(0, 0, badgeRadius, 0, Math.PI * 2);
+                    if (ent.type === 'food') {
+                        ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+                        ctx.fill();
+                        ctx.lineWidth = 3;
+                        ctx.strokeStyle = ent.foodData.color;
+                        ctx.stroke();
+                    } else {
+                        ctx.fillStyle = 'rgba(239, 68, 68, 0.28)';
+                        ctx.fill();
+                        ctx.lineWidth = 2.5;
+                        ctx.strokeStyle = '#EF4444';
+                        ctx.stroke();
+                    }
+                    if (ent.rotation) ctx.rotate(ent.rotation);
+                    ctx.font = '36px Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif';
+                    ctx.fillText(ent.emoji, 0, 2);
                 } else {
-                    ctx.fillStyle = 'rgba(239, 68, 68, 0.28)';
-                    ctx.fill();
-                    ctx.lineWidth = 2.5;
-                    ctx.strokeStyle = '#EF4444';
-                    ctx.stroke();
+                    // Clean, direct runner obstacles & collectibles with soft ground shadow/glow
+                    if (ent.type === 'food') {
+                        ctx.shadowColor = '#FFD166';
+                        ctx.shadowBlur = 12;
+                        ctx.font = '32px Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif';
+                        ctx.fillText(ent.emoji, 0, 0);
+                    } else {
+                        ctx.shadowColor = 'rgba(0, 0, 0, 0.65)';
+                        ctx.shadowBlur = 8;
+                        ctx.font = '34px Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif';
+                        ctx.fillText(ent.emoji, 0, 0);
+                    }
                 }
-
-                if (ent.rotation) ctx.rotate(ent.rotation);
-                ctx.font = '36px Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif';
-                ctx.fillText(ent.emoji, 0, 2);
                 ctx.restore();
             });
 
@@ -1579,11 +1634,19 @@
 
             const score = gameState.score;
 
-            // Immediately enforce 24-hour device lock (prevents endless practice)
-            localStorage.setItem(STORAGE_KEYS.LAST_PLAYED_TS, String(Date.now()));
+            // Record play count in current 24-hour window (up to 2 plays allowed)
+            const firstPlayTs = parseInt(localStorage.getItem(STORAGE_KEYS.LAST_PLAYED_TS) || '0', 10);
+            const prevCount = parseInt(localStorage.getItem(STORAGE_KEYS.PLAY_COUNT_24H) || '0', 10);
+            if (!firstPlayTs || (Date.now() - firstPlayTs >= COOLDOWN_MS)) {
+                localStorage.setItem(STORAGE_KEYS.LAST_PLAYED_TS, String(Date.now()));
+                localStorage.setItem(STORAGE_KEYS.PLAY_COUNT_24H, '1');
+            } else {
+                localStorage.setItem(STORAGE_KEYS.PLAY_COUNT_24H, String(prevCount + 1));
+            }
             localStorage.setItem(STORAGE_KEYS.LAST_SCORE, String(score));
             getDeviceFingerprint();
 
+            const statusAfterPlay = getPlayStatus();
             const tier = getDiscountTier(score);
             sfx.gameOver(Boolean(tier));
 
@@ -1594,11 +1657,18 @@
             const claimBox = document.getElementById('claim-form-box');
             const smsSentBox = document.getElementById('sms-sent-box');
             const tryAgainBox = document.getElementById('try-again-box');
+            const secondChanceBtn = document.getElementById('btn-play-second-chance');
 
             claimBox.classList.add('hidden');
             smsSentBox.classList.add('hidden');
             tryAgainBox.classList.add('hidden');
             document.getElementById('form-error-msg').classList.add('hidden');
+
+            if (statusAfterPlay.remainingPlays > 0) {
+                secondChanceBtn.classList.remove('hidden');
+            } else {
+                secondChanceBtn.classList.add('hidden');
+            }
 
             if (tier) {
                 document.getElementById('result-emoji').textContent = '🏆';
@@ -1619,6 +1689,12 @@
                 tierPill.className = 'mt-1 px-3 py-0.5 rounded-full text-xs font-bold bg-white/10 text-white/75';
 
                 document.getElementById('points-needed-text').textContent = `${100 - score}`;
+                const subtextEl = document.getElementById('try-again-subtext');
+                if (statusAfterPlay.remainingPlays > 0) {
+                    subtextEl.innerHTML = `চিন্তা নেই! আপনার এখনো <strong>১টি বোনাস সুযোগ</strong> বাকি আছে। নিচের বাটনে চেপে আবার খেলুন!`;
+                } else {
+                    subtextEl.innerHTML = `আপনার আজকের ২টি সুযোগই সম্পন্ন হয়েছে। আগামীকাল আবার চেষ্টা করুন!`;
+                }
                 tryAgainBox.classList.remove('hidden');
             }
         }
@@ -1745,6 +1821,7 @@
 
         function resetDeviceCooldown() {
             localStorage.removeItem(STORAGE_KEYS.LAST_PLAYED_TS);
+            localStorage.removeItem(STORAGE_KEYS.PLAY_COUNT_24H);
             localStorage.removeItem(STORAGE_KEYS.LAST_SCORE);
             closeAdminModal();
             showScreen('screen-start');
