@@ -150,10 +150,10 @@
 <body class="p-2 sm:p-4">
 
     <!-- Main Mobile-First App Shell -->
-    <div id="app-shell" class="w-full max-w-[430px] h-[94dvh] max-h-[820px] rounded-[28px] overflow-hidden relative flex flex-col border border-amber-400/30 shadow-2xl bg-[#240B36]/90">
+    <div id="app-shell" class="w-full max-w-[430px] h-[94dvh] max-h-[840px] rounded-[28px] overflow-hidden relative flex flex-col border border-amber-400/30 shadow-2xl bg-[#240B36]/90">
 
         <!-- Top Compact Brand Bar -->
-        <header class="px-4 py-2.5 flex items-center justify-between border-b border-white/10 bg-black/25 z-20 shrink-0">
+        <header class="px-4 py-2 flex items-center justify-between border-b border-white/10 bg-black/25 z-20 shrink-0">
             <div onclick="handleLogoTap()" class="flex items-center gap-2 cursor-pointer" title="Aribah's Kitchen">
                 <span class="text-xl">🔥</span>
                 <div>
@@ -171,7 +171,7 @@
         </header>
 
         <!-- ==================== SCREEN 1: HOME & MODE SELECT ==================== -->
-        <div id="screen-start" class="flex-1 flex flex-col justify-between p-4 overflow-y-auto space-y-3 relative">
+        <div id="screen-start" class="flex-1 flex flex-col justify-between p-3.5 overflow-y-auto space-y-2.5 relative">
             <!-- Subtle Floating Food Watermarks -->
             <div class="pointer-events-none absolute top-4 left-4 text-2xl opacity-15 -rotate-12">🍔</div>
             <div class="pointer-events-none absolute top-6 right-5 text-2xl opacity-15 rotate-12">🍕</div>
@@ -182,7 +182,7 @@
             <div class="flex flex-col items-center text-center z-10">
                 <div class="relative flex flex-col items-center">
                     <div class="absolute -inset-3 bg-amber-500/25 blur-2xl rounded-full pointer-events-none"></div>
-                    <svg class="w-48 h-32 drop-shadow-[0_6px_14px_rgba(0,0,0,0.65)] logo-flame relative z-10" viewBox="0 0 300 215" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <svg class="w-40 h-24 drop-shadow-[0_6px_14px_rgba(0,0,0,0.65)] logo-flame relative z-10" viewBox="0 0 300 215" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <defs>
                             <filter id="logoShadow" x="-10%" y="-10%" width="120%" height="125%">
                                 <feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#1A0526" flood-opacity="0.9"/>
@@ -209,74 +209,74 @@
                     </svg>
                 </div>
 
-                <div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-gradient-to-r from-amber-500/25 to-orange-500/25 border border-amber-400/50 text-amber-300 text-[11px] font-bold">
-                    <span>🔥</span>
-                    <span>Farmgate & Nakhalpara Food Rush</span>
-                </div>
-                <h1 class="text-[21px] font-black font-display text-white leading-tight mt-0.5">
+                <h1 class="text-[22px] font-black font-display text-white leading-tight drop-shadow mt-0.5">
                     খেলুন আর জিতুন <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-yellow-200 to-orange-400">১৫% পর্যন্ত ছাড়!</span>
                 </h1>
+                <p class="text-xs font-semibold text-amber-100 mt-0.5">১০০+ পয়েন্ট করলেই ইনস্ট্যান্ট ডিসকাউন্ট কুপন 🎟️</p>
             </div>
 
             <!-- Creative Discount Tier Pills -->
-            <div class="grid grid-cols-3 gap-1.5 bg-black/40 border border-amber-400/30 rounded-2xl p-2 text-center z-10">
-                <div class="bg-white/5 rounded-xl py-1 px-1 border border-white/10">
-                    <div class="text-[10px] text-amber-200 font-semibold">১০০ পয়েন্ট</div>
-                    <div class="text-sm font-black text-green-400 font-display">5% OFF</div>
+            <div class="grid grid-cols-3 gap-2 bg-black/55 border-2 border-amber-400/40 rounded-2xl p-2 text-center z-10 shadow-lg">
+                <div class="bg-white/10 rounded-xl py-1.5 px-1 border border-white/15">
+                    <div class="text-xs text-amber-100 font-bold">১০০ পয়েন্ট</div>
+                    <div class="text-base font-black text-emerald-400 font-display leading-tight">5% OFF</div>
                 </div>
-                <div class="bg-white/10 rounded-xl py-1 px-1 border border-orange-400/40">
-                    <div class="text-[10px] text-orange-200 font-semibold">২০০ পয়েন্ট</div>
-                    <div class="text-sm font-black text-orange-400 font-display">10% OFF</div>
+                <div class="bg-white/15 rounded-xl py-1.5 px-1 border border-orange-400/50">
+                    <div class="text-xs text-orange-100 font-bold">২০০ পয়েন্ট</div>
+                    <div class="text-base font-black text-orange-400 font-display leading-tight">10% OFF</div>
                 </div>
-                <div class="bg-gradient-to-b from-amber-500/30 to-red-500/30 rounded-xl py-1 px-1 border border-yellow-300/60">
-                    <div class="text-[10px] text-yellow-200 font-semibold">৩০০ পয়েন্ট</div>
-                    <div class="text-sm font-black text-yellow-300 font-display">15% OFF</div>
+                <div class="bg-gradient-to-b from-amber-500/35 to-red-500/35 rounded-xl py-1.5 px-1 border border-yellow-300/70">
+                    <div class="text-xs text-yellow-100 font-bold">৩০০ পয়েন্ট</div>
+                    <div class="text-base font-black text-yellow-300 font-display leading-tight">15% OFF</div>
+                </div>
+            </div>
+
+            <!-- Live Branch Leaderboard ("আজকের টপ স্কোরার") -->
+            <div class="bg-black/50 border border-amber-400/35 rounded-2xl p-2.5 z-10">
+                <div class="flex items-center justify-between px-1 mb-1.5">
+                    <span class="text-xs font-extrabold text-amber-300 tracking-wide flex items-center gap-1">
+                        <span>🏆</span> আজকের সেরা ৩ স্কোরার
+                    </span>
+                    <span class="text-[10px] font-semibold text-amber-100/80">Farmgate & Nakhalpara</span>
+                </div>
+                <div id="leaderboard-list" class="grid grid-cols-3 gap-1.5 text-center">
+                    <!-- Populated dynamically by JS -->
                 </div>
             </div>
 
             <!-- Dual Mode Selector (Shown when unlocked) -->
-            <div id="home-active-controls" class="space-y-2 z-10">
+            <div id="home-active-controls" class="space-y-2.5 z-10">
                 <div class="flex items-center justify-between px-1">
-                    <p class="text-[11px] font-bold text-amber-200/90">পছন্দের গেম মোড বেছে নিন:</p>
-                    <span id="chances-remaining-badge" class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-[10px] font-extrabold">
+                    <p class="text-xs font-extrabold text-white">👇 গেম মোড সিলেক্ট করুন:</p>
+                    <span id="chances-remaining-badge" class="px-3 py-0.5 rounded-full bg-emerald-500/25 border border-emerald-400 text-emerald-300 text-xs font-extrabold shadow">
                         🎯 আজকের সুযোগ: ২/২ বার
                     </span>
                 </div>
-                <div>
-                    <div class="grid grid-cols-2 gap-2.5">
-                        <!-- Mode 1: Food Catcher -->
-                        <button id="select-mode-catcher" onclick="selectGameMode('catcher')" class="mode-card active rounded-2xl p-2.5 text-left flex flex-col justify-between cursor-pointer">
-                            <div class="flex items-center justify-between mb-1">
-                                <span class="text-2xl">🍳</span>
-                                <span class="text-[9px] font-extrabold px-2 py-0.5 rounded-full bg-amber-400 text-purple-950">CHEF MODE</span>
-                            </div>
-                            <div class="font-display font-bold text-sm text-white">Catch & Sizzle</div>
-                            <p class="text-[10px] text-white/75 leading-snug mt-0.5">প্যান সরিয়ে খাবার ধরুন! বোমা (-২❤️) থেকে সাবধান।</p>
-                        </button>
 
-                        <!-- Mode 2: Kitchen Runner -->
-                        <button id="select-mode-runner" onclick="selectGameMode('runner')" class="mode-card rounded-2xl p-2.5 text-left flex flex-col justify-between cursor-pointer">
-                            <div class="flex items-center justify-between mb-1">
-                                <span class="text-2xl">🛵</span>
-                                <span class="text-[9px] font-extrabold px-2 py-0.5 rounded-full bg-orange-500 text-white">RIDER MODE</span>
-                            </div>
-                            <div class="font-display font-bold text-sm text-white">Farmgate Rush</div>
-                            <p class="text-[10px] text-white/75 leading-snug mt-0.5">ডাবল জাম্প দিয়ে বাধা পেরিয়ে খাবার সংগ্রহ করুন!</p>
-                        </button>
-                    </div>
-                </div>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <!-- Mode 1: Food Catcher -->
+                    <button id="select-mode-catcher" onclick="selectGameMode('catcher')" class="mode-card active rounded-2xl p-2.5 text-left flex flex-col justify-between cursor-pointer">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-2xl">🍳</span>
+                            <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-amber-400 text-purple-950">CHEF MODE</span>
+                        </div>
+                        <div class="font-display font-extrabold text-sm text-white">Catch & Sizzle</div>
+                        <p class="text-[11px] text-amber-100/90 font-medium leading-snug mt-0.5">প্যান সরিয়ে খাবার ধরুন! বোমা থেকে সাবধান।</p>
+                    </button>
 
-                <!-- Point Guide Mini Legend -->
-                <div class="flex items-center justify-around bg-black/35 rounded-xl py-1.5 px-2 text-[11px] border border-white/10">
-                    <span>🍔 +5</span>
-                    <span>🍕 +6</span>
-                    <span>🍲 +8</span>
-                    <span>🍱 +10</span>
-                    <span class="text-red-400 font-bold">💣 -2 ❤️</span>
+                    <!-- Mode 2: Kitchen Runner -->
+                    <button id="select-mode-runner" onclick="selectGameMode('runner')" class="mode-card rounded-2xl p-2.5 text-left flex flex-col justify-between cursor-pointer">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-2xl">🛵</span>
+                            <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-orange-500 text-white">RIDER MODE</span>
+                        </div>
+                        <div class="font-display font-extrabold text-sm text-white">Farmgate Rush</div>
+                        <p class="text-[11px] text-amber-100/90 font-medium leading-snug mt-0.5">জাম্প দিয়ে বাধা পেরিয়ে খাবার সংগ্রহ করুন!</p>
+                    </button>
                 </div>
 
                 <!-- Start Button -->
-                <button id="btn-start-game" onclick="startGame()" class="btn-gold w-full py-3.5 rounded-2xl font-display font-extrabold text-base tracking-wide flex items-center justify-center gap-2 cursor-pointer shadow-xl">
+                <button id="btn-start-game" onclick="startGame()" class="btn-gold w-full py-3.5 rounded-2xl font-display font-black text-base tracking-wide flex items-center justify-center gap-2 cursor-pointer shadow-xl">
                     <span>🎮 গেম শুরু করুন</span>
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
@@ -284,25 +284,35 @@
                 </button>
             </div>
 
-            <!-- 24-Hour Cooldown Lock Panel (Shown after 2 plays within 24h) -->
-            <div id="home-cooldown-box" class="hidden glass-card rounded-2xl p-4 text-center space-y-2.5 border-2 border-red-400/50">
-                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-500/20 border border-red-400/40 text-red-300 text-xs font-bold">
-                    <span>🔒 ২৪ ঘণ্টার ২টি সুযোগই শেষ হয়েছে</span>
+            <!-- 24-Hour Cooldown / Claimed Coupon Lock Panel -->
+            <div id="home-cooldown-box" class="hidden glass-card rounded-2xl p-3.5 text-center space-y-2 border-2 border-red-400/50 z-10">
+                <div id="cooldown-lock-badge" class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-red-500/20 border border-red-400/40 text-red-300 text-xs font-bold">
+                    <span>🔒 আজকের খেলার সুযোগ শেষ হয়েছে</span>
                 </div>
-                <p class="text-xs text-white/85 leading-relaxed">
-                    ফেয়ার-প্লে নীতির কারণে প্রতিটি মোবাইল থেকে ২৪ ঘণ্টায় সর্বোচ্চ <strong>২ বার</strong> খেলার সুযোগ রয়েছে। পরবর্তী খেলার সময় বাকি:
+                <p id="cooldown-lock-reason" class="text-[11px] text-white/85 leading-relaxed">
+                    ফেয়ার-প্লে নীতির কারণে ২৪ ঘণ্টায় সর্বোচ্চ <strong>২ বার</strong> অথবা <strong>১টি কুপন</strong> নেওয়ার সুযোগ রয়েছে। পরবর্তী খেলার সময় বাকি:
                 </p>
-                <div class="bg-black/50 border border-amber-400/40 rounded-xl py-2.5 px-4">
-                    <div class="text-[10px] uppercase tracking-widest text-amber-300/80 font-bold">NEXT PLAY AVAILABLE IN</div>
-                    <div id="cooldown-countdown-text" class="text-3xl font-mono font-black text-amber-400 tracking-wider mt-0.5">23:59:59</div>
+
+                <!-- Active Saved Coupon Reminder (If user claimed a coupon) -->
+                <div id="home-saved-coupon-box" class="hidden bg-emerald-500/15 border border-emerald-400/50 rounded-xl p-2 text-center space-y-1">
+                    <div class="text-[10px] font-bold text-emerald-300">🎟️ আপনার আজকের সংগৃহীত কুপন কোড:</div>
+                    <div class="flex items-center justify-center gap-2">
+                        <span id="home-saved-coupon-code" class="font-mono font-black text-sm text-white bg-black/50 px-2.5 py-0.5 rounded border border-amber-400/40">ARIBAH05-1234</span>
+                        <span id="home-saved-coupon-discount" class="text-xs font-black text-amber-300">(5% OFF)</span>
+                    </div>
                 </div>
-                <div id="cooldown-last-summary" class="text-[11px] text-white/70 bg-white/5 rounded-lg py-1.5 px-2">
+
+                <div class="bg-black/50 border border-amber-400/40 rounded-xl py-2 px-4">
+                    <div class="text-[9px] uppercase tracking-widest text-amber-300/80 font-bold">NEXT PLAY AVAILABLE IN</div>
+                    <div id="cooldown-countdown-text" class="text-2xl font-mono font-black text-amber-400 tracking-wider">23:59:59</div>
+                </div>
+                <div id="cooldown-last-summary" class="text-[10px] text-white/70">
                     গত খেলার স্কোর: 0 পয়েন্ট
                 </div>
             </div>
 
-            <!-- 7-Day Trial Expired Lock Overlay (Automatically triggers after 7 days) -->
-            <div id="trial-expired-box" class="hidden glass-card rounded-2xl p-5 text-center space-y-3 border-2 border-amber-400/70 bg-black/75">
+            <!-- 7-Day Trial Expired Lock Overlay -->
+            <div id="trial-expired-box" class="hidden glass-card rounded-2xl p-5 text-center space-y-3 border-2 border-amber-400/70 bg-black/75 z-10">
                 <div class="text-4xl">⏳</div>
                 <div class="inline-block px-3 py-1 rounded-full bg-amber-500/25 border border-amber-400 text-amber-300 text-xs font-extrabold uppercase tracking-wider">
                     7-Day Free Trial Ended
@@ -364,53 +374,53 @@
             </div>
         </div>
 
-        <!-- ==================== SCREEN 3: GAME OVER & SMS REWARD CLAIM ==================== -->
-        <div id="screen-gameover" class="hidden flex-1 flex flex-col justify-between p-4 overflow-y-auto space-y-3">
+        <!-- ==================== SCREEN 3: GAME OVER & COUPON CLAIM ==================== -->
+        <div id="screen-gameover" class="hidden flex-1 flex flex-col justify-between p-4 overflow-y-auto space-y-2.5">
             <!-- Score Summary Header -->
-            <div class="text-center space-y-1 pt-1">
-                <div id="result-emoji" class="text-4xl">🏆</div>
-                <h2 id="result-title" class="text-xl font-extrabold font-display text-white">অসাধারণ খেলেছেন!</h2>
+            <div class="text-center space-y-1 pt-0.5">
+                <div id="result-emoji" class="text-3xl">🏆</div>
+                <h2 id="result-title" class="text-lg font-extrabold font-display text-white">অসাধারণ খেলেছেন!</h2>
                 <p id="result-subtitle" class="text-xs text-amber-200/85">আপনি Aribah's Kitchen-এর স্পেশাল ডিসকাউন্ট জিতেছেন</p>
 
-                <div class="inline-flex flex-col items-center bg-black/45 border border-amber-400/40 rounded-2xl px-6 py-2.5 mt-1">
-                    <span class="text-[10px] uppercase tracking-widest text-amber-300/80 font-bold">FINAL SCORE</span>
-                    <span id="final-score-display" class="text-4xl font-black font-display text-amber-400 leading-none mt-0.5">0</span>
-                    <span id="unlocked-tier-pill" class="mt-1 px-3.5 py-1 rounded-full text-xs font-extrabold bg-green-400 text-purple-950">🎉 5% DISCOUNT UNLOCKED!</span>
+                <div class="inline-flex flex-col items-center bg-black/45 border border-amber-400/40 rounded-2xl px-6 py-2 mt-1">
+                    <span class="text-[9px] uppercase tracking-widest text-amber-300/80 font-bold">FINAL SCORE</span>
+                    <span id="final-score-display" class="text-3xl font-black font-display text-amber-400 leading-none mt-0.5">0</span>
+                    <span id="unlocked-tier-pill" class="mt-1 px-3 py-0.5 rounded-full text-xs font-extrabold bg-green-400 text-purple-950">🎉 5% DISCOUNT UNLOCKED!</span>
                 </div>
             </div>
 
-            <!-- CASE A: WON DISCOUNT (>= 100 POINTS) - SMS-ONLY LEAD CAPTURE FORM -->
-            <div id="claim-form-box" class="hidden glass-card rounded-2xl p-4 space-y-3">
+            <!-- CASE A: WON DISCOUNT (>= 100 POINTS) - LEAD CAPTURE FORM -->
+            <div id="claim-form-box" class="hidden glass-card rounded-2xl p-3.5 space-y-2.5">
                 <div class="text-center">
                     <div class="text-sm font-bold text-amber-300">🎉 অভিনন্দন! আপনি <span id="form-discount-text" class="underline">5% ডিসকাউন্ট</span> জিতেছেন!</div>
-                    <p class="text-[11px] text-amber-100/90 mt-1 bg-red-500/20 border border-red-400/40 rounded-lg p-2 leading-snug">
-                        ⚠️ <strong>ভুল নম্বর দিলে কুপন কোড পাবেন না!</strong> আপনার প্রদত্ত নম্বরে সরাসরি <strong>SMS</strong>-এর মাধ্যমে ইউনিক ডিসকাউন্ট কোড পাঠানো হবে।
+                    <p id="claim-lock-warning" class="text-[10.5px] text-amber-100/90 mt-1 bg-amber-500/15 border border-amber-400/40 rounded-lg p-1.5 leading-snug">
+                        🔒 <strong>গুরুত্বপূর্ণ:</strong> কুপন কোড আনলক করলে আজকের মতো খেলার সুযোগ লক হয়ে যাবে। আরও বড় ছাড়ের জন্য ২য় বার খেলতে চাইলে নিচের <strong>"২য় বার খেলুন"</strong> বাটনে চাপুন (তবে আগের কুপনটি বাতিল হয়ে যাবে)।
                     </p>
                 </div>
 
-                <div class="space-y-2.5">
+                <div class="space-y-2">
                     <div>
-                        <label class="block text-[11px] font-bold text-amber-200 mb-1">আপনার নাম (Customer Name) *</label>
-                        <input type="text" id="player-name" placeholder="যেমন: রাফসান আহমেদ" class="w-full px-3.5 py-2 rounded-xl bg-black/40 border border-amber-400/40 text-white text-sm focus:outline-none focus:border-amber-300">
+                        <label class="block text-[11px] font-bold text-amber-200 mb-0.5">আপনার নাম (Customer Name) *</label>
+                        <input type="text" id="player-name" placeholder="যেমন: রাফসান আহমেদ" class="w-full px-3 py-1.5 rounded-xl bg-black/40 border border-amber-400/40 text-white text-sm focus:outline-none focus:border-amber-300">
                     </div>
 
                     <div>
-                        <label class="block text-[11px] font-bold text-amber-200 mb-1">সঠিক মোবাইল নম্বর (১১ ডিজিট) *</label>
-                        <input type="tel" id="player-phone" placeholder="017XXXXXXXX" maxlength="11" class="w-full px-3.5 py-2 rounded-xl bg-black/40 border border-amber-400/40 text-white text-sm focus:outline-none focus:border-amber-300">
+                        <label class="block text-[11px] font-bold text-amber-200 mb-0.5">সঠিক মোবাইল নম্বর (১১ ডিজিট) *</label>
+                        <input type="tel" id="player-phone" placeholder="017XXXXXXXX" maxlength="11" class="w-full px-3 py-1.5 rounded-xl bg-black/40 border border-amber-400/40 text-white text-sm focus:outline-none focus:border-amber-300">
                     </div>
 
                     <div>
-                        <label class="block text-[11px] font-bold text-amber-200 mb-1">অর্ডারের ধরন (Order Type)</label>
+                        <label class="block text-[11px] font-bold text-amber-200 mb-0.5">অর্ডারের ধরন (Order Type)</label>
                         <div class="grid grid-cols-2 gap-2">
                             <label class="cursor-pointer">
                                 <input type="radio" name="order-type" value="Dine-in (Farmgate / Nakhalpara)" checked class="peer hidden">
-                                <div class="text-center py-2 px-2 rounded-xl border border-white/20 bg-black/30 text-xs font-bold peer-checked:bg-amber-400 peer-checked:text-purple-950 peer-checked:border-amber-300 transition">
+                                <div class="text-center py-1.5 px-2 rounded-xl border border-white/20 bg-black/30 text-xs font-bold peer-checked:bg-amber-400 peer-checked:text-purple-950 peer-checked:border-amber-300 transition">
                                     🍽️ Dine-in
                                 </div>
                             </label>
                             <label class="cursor-pointer">
                                 <input type="radio" name="order-type" value="Home Delivery" class="peer hidden">
-                                <div class="text-center py-2 px-2 rounded-xl border border-white/20 bg-black/30 text-xs font-bold peer-checked:bg-amber-400 peer-checked:text-purple-950 peer-checked:border-amber-300 transition">
+                                <div class="text-center py-1.5 px-2 rounded-xl border border-white/20 bg-black/30 text-xs font-bold peer-checked:bg-amber-400 peer-checked:text-purple-950 peer-checked:border-amber-300 transition">
                                     🛵 Home Delivery
                                 </div>
                             </label>
@@ -419,47 +429,50 @@
 
                     <p id="form-error-msg" class="hidden text-xs text-red-400 font-semibold text-center"></p>
 
-                    <button id="btn-send-sms" onclick="dispatchSmsReward()" class="btn-gold w-full py-3 rounded-xl font-display font-extrabold text-sm uppercase tracking-wider cursor-pointer flex items-center justify-center gap-2">
+                    <button id="btn-send-sms" onclick="dispatchSmsReward()" class="btn-gold w-full py-2.5 rounded-xl font-display font-extrabold text-sm uppercase tracking-wider cursor-pointer flex items-center justify-center gap-2">
                         <span>🎟️ কুপন কোড আনলক করুন</span>
                     </button>
                 </div>
             </div>
 
-            <!-- CASE B: INSTANT IN-APP COUPON TICKET -->
-            <div id="sms-sent-box" class="hidden space-y-2.5">
-                <div class="coupon-ticket rounded-2xl p-4 text-center shadow-2xl space-y-2.5">
+            <!-- CASE B: INSTANT IN-APP COUPON TICKET (LOCKED FOR 24H ONCE REDEEMED) -->
+            <div id="sms-sent-box" class="hidden space-y-2">
+                <div class="coupon-ticket rounded-2xl p-3.5 text-center shadow-2xl space-y-2">
                     <div class="inline-block px-3 py-0.5 rounded-full bg-green-500/20 border border-green-400/50 text-green-300 text-[11px] font-bold">
                         🎉 <span id="coupon-holder-name">Customer</span> • <span id="sms-target-phone" class="font-mono">017XXXXXXXX</span>
                     </div>
                     <div class="text-lg font-black text-amber-300 font-display">
                         <span id="sms-discount-badge">5% OFF</span> COUPON
                     </div>
-                    <div class="bg-black/60 border border-amber-400/60 rounded-xl py-2.5 px-3 flex items-center justify-between gap-2">
-                        <span id="revealed-coupon-code" class="font-mono font-black text-lg text-white tracking-wider">ARIBAH05-1234</span>
-                        <button id="btn-copy-coupon" onclick="copyCouponCode()" class="px-3 py-1.5 rounded-lg bg-amber-400 text-purple-950 font-extrabold text-xs cursor-pointer">
+                    <div class="bg-black/60 border border-amber-400/60 rounded-xl py-2 px-3 flex items-center justify-between gap-2">
+                        <span id="revealed-coupon-code" class="font-mono font-black text-base text-white tracking-wider">ARIBAH05-1234</span>
+                        <button id="btn-copy-coupon" onclick="copyCouponCode()" class="px-3 py-1 rounded-lg bg-amber-400 text-purple-950 font-extrabold text-xs cursor-pointer">
                             📋 Copy
                         </button>
                     </div>
-                    <div class="bg-black/40 border border-white/15 rounded-xl p-2.5 text-[11px] text-amber-200/95 leading-snug">
-                        📸 <strong>ব্যবহারের নিয়ম:</strong> এই কুপন টিকেটটির একটি <strong>স্ক্রিনশট (Screenshot)</strong> নিন এবং বিল করার সময় কাউন্টারে দেখান অথবা <strong>Aribah's Kitchen</strong>-এর ফেসবুক পেজে ইনবক্স করুন। (মেয়াদ: ২৪ ঘণ্টা)
+                    <div class="bg-black/40 border border-white/15 rounded-xl p-2 text-[10.5px] text-amber-200/95 leading-snug">
+                        📸 <strong>ব্যবহারের নিয়ম:</strong> এই কুপন টিকেটটির <strong>স্ক্রিনশট (Screenshot)</strong> নিয়ে কাউন্টারে দেখান অথবা ইনবক্স করুন। (কুপন আনলক হওয়ায় আজকের খেলার সেশন সম্পন্ন হয়েছে)।
                     </div>
                 </div>
             </div>
 
             <!-- CASE C: DID NOT REACH 100 POINTS -->
-            <div id="try-again-box" class="hidden glass-card rounded-2xl p-4 text-center space-y-2">
-                <div class="text-sm font-bold text-amber-300">ইশ! আর মাত্র <span id="points-needed-text" class="text-white underline">২০</span> পয়েন্ট হলেই ৫% ডিসকাউন্ট পেতেন!</div>
-                <p id="try-again-subtext" class="text-xs text-white/80 leading-relaxed">
+            <div id="try-again-box" class="hidden glass-card rounded-2xl p-4 text-center space-y-2.5">
+                <div class="text-sm font-extrabold text-amber-300">ইশ! আর মাত্র <span id="points-needed-text" class="text-white underline">২০</span> পয়েন্ট হলেই ৫% ডিসকাউন্ট পেতেন!</div>
+                <p id="try-again-subtext" class="text-xs text-white/90 leading-relaxed">
                     চিন্তা নেই! আপনার এখনো <strong>১টি বোনাস সুযোগ</strong> বাকি আছে। নিচের বাটনে চেপে আবার খেলুন!
                 </p>
             </div>
 
             <!-- Bottom Action Buttons -->
             <div class="mt-auto pt-1 space-y-2">
-                <button id="btn-play-second-chance" onclick="startGame()" class="hidden btn-gold w-full py-3 rounded-xl font-display font-extrabold text-sm tracking-wide cursor-pointer shadow-lg">
-                    🔄 ২য় ও শেষবার খেলুন (১টি সুযোগ বাকি)
+                <button id="btn-play-second-chance" onclick="confirmSecondChancePlay()" class="hidden btn-fire w-full py-3 rounded-xl font-display font-extrabold text-xs tracking-wide cursor-pointer shadow-lg">
+                    🔄 কুপন বাদ দিয়ে ২য় বার খেলুন (১টি সুযোগ বাকি)
                 </button>
-                <button onclick="backToMenu()" class="w-full py-3 rounded-xl bg-white/15 hover:bg-white/25 border border-amber-400/40 text-amber-200 font-bold text-sm cursor-pointer">
+                <button id="btn-share-third-chance" onclick="unlockThirdChanceByShare()" class="hidden btn-gold w-full py-3 rounded-xl font-display font-black text-xs tracking-wide cursor-pointer shadow-lg">
+                    📲 বন্ধুদের শেয়ার করে ৩য় বোনাস সুযোগ নিন!
+                </button>
+                <button onclick="backToMenu()" class="w-full py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-amber-400/40 text-amber-200 font-bold text-xs cursor-pointer">
                     🏠 হোম স্ক্রিনে ফিরে যান
                 </button>
             </div>
@@ -508,35 +521,30 @@
     <script>
         /**
          * ============================================================================
-         * ARIBAH'S KITCHEN RUSH - HARDCORE EDITION + 24H LOCK + SMS GATEWAY ENGINE
+         * ARIBAH'S KITCHEN RUSH - LEADERBOARD + SHARE EXTRA LIFE + COUPON LOCK ENGINE
          * ============================================================================
          */
 
-        // --- 0. SMS GATEWAY CONFIGURATION (BulkSMSBD / SSL Wireless / ElitBuzz / Webhook) ---
         const SMS_CONFIG = {
-            // Set enabled: true and paste your BulkSMSBD / SSL Wireless API credentials in production
-            enabled: false,
-            provider: 'bulksmsbd', // 'bulksmsbd' | 'custom_webhook'
-            apiUrl: 'https://bulksmsbd.net/api/smsapi',
-            apiKey: '',       // e.g., 'YOUR_BULKSMSBD_API_KEY'
-            senderId: '',     // e.g., '880961761XXXX'
-            adminPin: '1234'  // Owner/Developer 5-tap logo reset PIN
+            adminPin: '1234'
         };
 
         const STORAGE_KEYS = {
             LAST_PLAYED_TS: 'aribah_last_played_ts_v2',
             PLAY_COUNT_24H: 'aribah_play_count_24h_v1',
+            SHARE_BONUS_USED_24H: 'aribah_share_bonus_used_24h_v1',
+            COUPON_CLAIMED_24H: 'aribah_coupon_claimed_24h_v1',
+            SAVED_COUPON_OBJ: 'aribah_saved_coupon_obj_v1',
             LAST_SCORE: 'aribah_last_score_v2',
             DEVICE_FP: 'aribah_device_fp_v2',
             LEADS_DB: 'aribah_customer_leads_v2',
-            TRIAL_START_TS: 'aribah_trial_start_ts_v1',
+            LEADERBOARD_DB: 'aribah_leaderboard_v1',
             FULL_LICENSE: 'aribah_full_license_active_v1'
         };
 
-        // Set fixed Trial Expiry Date (7 days from today: Dec 8, 2026) so it locks globally across all devices
         const TRIAL_EXPIRY_TIMESTAMP = new Date('2026-12-08T23:59:59+06:00').getTime();
-        const COOLDOWN_MS = 24 * 60 * 60 * 1000; // 24 Hours in milliseconds
-        const MAX_PLAYS_PER_24H = 2; // Allow 2 tries per 24 hours so first-time users can learn & improve
+        const COOLDOWN_MS = 24 * 60 * 60 * 1000;
+        const BASE_PLAYS_PER_24H = 2;
         function getDeviceFingerprint() {
             let fp = localStorage.getItem(STORAGE_KEYS.DEVICE_FP);
             if (!fp) {
@@ -557,7 +565,52 @@
             return fp;
         }
 
-        // --- 1. WEB AUDIO SYNTHESIZER (Zero external audio dependencies) ---
+        // --- LIVE BRANCH LEADERBOARD ENGINE ---
+        const DEFAULT_LEADERBOARD = [
+            { name: 'রাফসান', score: 345 },
+            { name: 'তাসনিম', score: 280 },
+            { name: 'সাকিব', score: 215 }
+        ];
+
+        function getLeaderboard() {
+            try {
+                const saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.LEADERBOARD_DB) || 'null');
+                if (Array.isArray(saved) && saved.length > 0) return saved;
+            } catch (e) {}
+            return [...DEFAULT_LEADERBOARD];
+        }
+
+        function updateLeaderboardEntry(playerName, score) {
+            if (!score || score <= 0) return;
+            const cleanName = (playerName || 'Guest').trim().split(' ')[0].slice(0, 10);
+            const board = getLeaderboard();
+            board.push({ name: cleanName, score: Number(score) });
+            board.sort((a, b) => b.score - a.score);
+            const top3 = board.slice(0, 3);
+            localStorage.setItem(STORAGE_KEYS.LEADERBOARD_DB, JSON.stringify(top3));
+            renderLeaderboard();
+        }
+
+        function renderLeaderboard() {
+            const container = document.getElementById('leaderboard-list');
+            if (!container) return;
+            const top3 = getLeaderboard();
+            const medals = ['🥇', '🥈', '🥉'];
+            const borders = [
+                'border-yellow-400/60 bg-yellow-500/15',
+                'border-slate-300/40 bg-white/5',
+                'border-amber-600/40 bg-white/5'
+            ];
+
+            container.innerHTML = top3.map((entry, idx) => `
+                <div class="rounded-xl py-1.5 px-1.5 border ${borders[idx] || 'border-white/15 bg-white/10'} flex flex-col items-center">
+                    <div class="text-xs font-extrabold text-white truncate max-w-full">${medals[idx]} ${entry.name}</div>
+                    <div class="text-xs font-black font-display text-amber-300">${entry.score} pt</div>
+                </div>
+            `).join('');
+        }
+
+        // --- 1. WEB AUDIO SYNTHESIZER ---
         class SoundFX {
             constructor() {
                 this.ctx = null;
@@ -638,12 +691,11 @@
             document.getElementById('icon-sound-off').classList.toggle('hidden', !sfx.muted);
         });
 
-        // --- 2. GLOBAL GAME STATE & 24H COOLDOWN ENGINE ---
-        let selectedMode = 'catcher'; // 'catcher' | 'runner'
+        // --- 2. GLOBAL GAME STATE & SMART 24H COOLDOWN / COUPON LOCK ENGINE ---
+        let selectedMode = 'catcher';
         let animationFrameId = null;
         let lastTimestamp = 0;
         let cooldownIntervalId = null;
-        let latestClaimedSmsText = '';
 
         const gameState = {
             running: false,
@@ -652,7 +704,7 @@
             combo: 0,
             multiplier: 1,
             difficultyLevel: 1,
-            unlockedMilestone: 0, // 0, 100, 200, 300
+            unlockedMilestone: 0,
             spawnTimer: 0,
             distanceAccumulator: 0,
             entities: [],
@@ -665,7 +717,7 @@
         const player = {
             x: 0,
             y: 0,
-            width: 64, // Narrower pan hitbox for higher skill requirement
+            width: 64,
             height: 26,
             targetX: 0,
             vy: 0,
@@ -674,7 +726,6 @@
             invulnerableTimer: 0
         };
 
-        // Reduced Food Points so 100 / 200 / 300 require genuine focus & streaks
         const FOOD_CATALOG = [
             { id: 'burger', emoji: '🍔', label: 'Burger', points: 5, weight: 36, color: '#FFD166' },
             { id: 'pizza', emoji: '🍕', label: 'Pizza', points: 6, weight: 28, color: '#FF9F1C' },
@@ -682,7 +733,6 @@
             { id: 'setmenu', emoji: '🍱', label: 'Set Menu', points: 10, weight: 14, color: '#FF5722' }
         ];
 
-        // Punishing Hazards (Bombs now cost 2 lives!)
         const HAZARD_CATALOG = [
             { id: 'bomb', emoji: '💣', label: 'Bomb', damage: 2 },
             { id: 'burnt', emoji: '🔥', label: 'Burnt Pan', damage: 1 },
@@ -696,26 +746,30 @@
             { id: 'crow', emoji: '🐦‍⬛', width: 32, height: 26, flying: true, damage: 1 }
         ];
 
-        // Check remaining chances & cooldown window (2 plays allowed per 24 hours)
         function getPlayStatus() {
             const firstPlayTs = parseInt(localStorage.getItem(STORAGE_KEYS.LAST_PLAYED_TS) || '0', 10);
-            let playCount = parseInt(localStorage.getItem(STORAGE_KEYS.PLAY_COUNT_24H) || '0', 10);
+            const playCount = parseInt(localStorage.getItem(STORAGE_KEYS.PLAY_COUNT_24H) || '0', 10);
+            const shareBonusUsed = localStorage.getItem(STORAGE_KEYS.SHARE_BONUS_USED_24H) === 'true';
+            const couponClaimed = localStorage.getItem(STORAGE_KEYS.COUPON_CLAIMED_24H) === 'true';
 
             if (!firstPlayTs) {
-                return { remainingPlays: MAX_PLAYS_PER_24H, cooldownMs: 0 };
+                return { remainingPlays: BASE_PLAYS_PER_24H, totalAllowed: BASE_PLAYS_PER_24H, playCount: 0, shareBonusUsed: false, cooldownMs: 0, couponClaimed: false };
             }
 
             const elapsed = Date.now() - firstPlayTs;
             if (elapsed >= COOLDOWN_MS) {
-                // 24h window expired -> reset counter
                 localStorage.removeItem(STORAGE_KEYS.LAST_PLAYED_TS);
                 localStorage.removeItem(STORAGE_KEYS.PLAY_COUNT_24H);
-                return { remainingPlays: MAX_PLAYS_PER_24H, cooldownMs: 0 };
+                localStorage.removeItem(STORAGE_KEYS.SHARE_BONUS_USED_24H);
+                localStorage.removeItem(STORAGE_KEYS.COUPON_CLAIMED_24H);
+                localStorage.removeItem(STORAGE_KEYS.SAVED_COUPON_OBJ);
+                return { remainingPlays: BASE_PLAYS_PER_24H, totalAllowed: BASE_PLAYS_PER_24H, playCount: 0, shareBonusUsed: false, cooldownMs: 0, couponClaimed: false };
             }
 
-            const remainingPlays = Math.max(0, MAX_PLAYS_PER_24H - playCount);
+            const totalAllowed = BASE_PLAYS_PER_24H + (shareBonusUsed ? 1 : 0);
+            const remainingPlays = couponClaimed ? 0 : Math.max(0, totalAllowed - playCount);
             const cooldownMs = remainingPlays === 0 ? (COOLDOWN_MS - elapsed) : 0;
-            return { remainingPlays, cooldownMs };
+            return { remainingPlays, totalAllowed, playCount, shareBonusUsed, cooldownMs, couponClaimed };
         }
 
         function getRemainingCooldownMs() {
@@ -736,12 +790,14 @@
         }
 
         function refreshHomeLockState() {
+            renderLeaderboard();
             const status = getPlayStatus();
             const remaining = status.cooldownMs;
             const activeControls = document.getElementById('home-active-controls');
             const cooldownBox = document.getElementById('home-cooldown-box');
             const trialExpiredBox = document.getElementById('trial-expired-box');
             const chancesBadge = document.getElementById('chances-remaining-badge');
+            const savedCouponBox = document.getElementById('home-saved-coupon-box');
 
             if (cooldownIntervalId) {
                 clearInterval(cooldownIntervalId);
@@ -758,12 +814,37 @@
             trialExpiredBox.classList.add('hidden');
 
             if (chancesBadge) {
-                chancesBadge.textContent = `🎯 আজকের সুযোগ: ${status.remainingPlays}/${MAX_PLAYS_PER_24H} বার`;
+                chancesBadge.textContent = `🎯 আজকের সুযোগ: ${status.remainingPlays}/${status.totalAllowed} বার`;
             }
 
             if (remaining > 0) {
                 activeControls.classList.add('hidden');
                 cooldownBox.classList.remove('hidden');
+
+                const lockBadge = document.getElementById('cooldown-lock-badge');
+                const lockReason = document.getElementById('cooldown-lock-reason');
+
+                if (status.couponClaimed) {
+                    lockBadge.innerHTML = '<span>🎟️ আপনি ইতিমধ্যে আজকের কুপন নিয়েছেন!</span>';
+                    lockReason.innerHTML = 'একজন কাস্টমার ২৪ ঘণ্টায় সর্বোচ্চ <strong>১টি কুপন</strong> সংগ্রহ করতে পারেন। কুপনটি কাউন্টারে দেখিয়ে ছাড় উপভোগ করুন!';
+                    try {
+                        const savedCoupon = JSON.parse(localStorage.getItem(STORAGE_KEYS.SAVED_COUPON_OBJ) || 'null');
+                        if (savedCoupon && savedCoupon.code) {
+                            document.getElementById('home-saved-coupon-code').textContent = savedCoupon.code;
+                            document.getElementById('home-saved-coupon-discount').textContent = `(${savedCoupon.discount} OFF)`;
+                            savedCouponBox.classList.remove('hidden');
+                        } else {
+                            savedCouponBox.classList.add('hidden');
+                        }
+                    } catch (e) {
+                        savedCouponBox.classList.add('hidden');
+                    }
+                } else {
+                    const maxLabel = status.shareBonusUsed ? '৩টি' : '২টি';
+                    lockBadge.innerHTML = `<span>🔒 আজকের ${maxLabel} সুযোগই শেষ হয়েছে</span>`;
+                    lockReason.innerHTML = 'ফেয়ার-প্লে নীতির কারণে ২৪ ঘণ্টার খেলার সুযোগ শেষ হয়েছে। পরবর্তী খেলার সময় বাকি:';
+                    savedCouponBox.classList.add('hidden');
+                }
 
                 const lastScore = localStorage.getItem(STORAGE_KEYS.LAST_SCORE) || '0';
                 document.getElementById('cooldown-last-summary').textContent = `গত খেলার স্কোর: ${lastScore} পয়েন্ট • Device ID: ${getDeviceFingerprint()}`;
@@ -838,9 +919,13 @@
             showScreen('screen-start');
         }
 
+        function confirmSecondChancePlay() {
+            // Proceeding to 2nd/3rd chance forfeits any unclaimed coupon and starts fresh run
+            startGame();
+        }
+
         // --- 4. START & INITIALIZE GAME ---
         function startGame() {
-            // Enforce 7-day trial lock & 24-hour device cooldown before allowing start
             if (isTrialExpired() || getRemainingCooldownMs() > 0) {
                 refreshHomeLockState();
                 return;
@@ -878,7 +963,7 @@
             hintEl.style.opacity = '1';
 
             if (selectedMode === 'catcher') {
-                player.width = 58; // Tighter pan hitbox for sharper reflex challenge
+                player.width = 58;
                 player.height = 28;
                 player.x = canvasWidth / 2;
                 player.targetX = canvasWidth / 2;
@@ -907,7 +992,30 @@
             animationFrameId = requestAnimationFrame(gameLoop);
         }
 
-        // --- 5. INPUT CONTROLS (Touch, Mouse & Keyboard) ---
+        // --- VIRAL SHARE FOR 3RD BONUS CHANCE (ONLY AFTER 2 PLAYS WITHOUT COUPON) ---
+        async function unlockThirdChanceByShare() {
+            const shareText = `🔥 আমি Aribah's Kitchen-এর মিনি-গেম খেলছি! তুমিও খেলে আজকের বিলে ১৫% পর্যন্ত ডিসকাউন্ট জিতে নাও: https://mahmudshazid.github.io/aribah-kitchen/`;
+
+            try {
+                if (navigator.share) {
+                    await navigator.share({
+                        title: "Aribah's Kitchen Rush",
+                        text: shareText,
+                        url: 'https://mahmudshazid.github.io/aribah-kitchen/'
+                    });
+                } else {
+                    const waUrl = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
+                    window.open(waUrl, '_blank');
+                }
+            } catch (e) {}
+
+            // Grant +1 Bonus Play (3rd Chance) and start immediately!
+            localStorage.setItem(STORAGE_KEYS.SHARE_BONUS_USED_24H, 'true');
+            sfx.milestone();
+            startGame();
+        }
+
+        // --- 5. INPUT CONTROLS ---
         let isPointerDown = false;
 
         function handlePointerMove(clientX) {
@@ -979,7 +1087,6 @@
 
         // --- 6. BALANCED DIFFICULTY & SPAWNING LOGIC ---
         function updateDifficulty() {
-            // Accelerates every 30 points for faster escalation
             const newLevel = 1 + Math.floor(gameState.score / 30);
             if (newLevel > gameState.difficultyLevel) {
                 gameState.difficultyLevel = newLevel;
@@ -1001,15 +1108,12 @@
             const lvl = gameState.difficultyLevel;
 
             if (selectedMode === 'catcher') {
-                // Challenging hazard ratio: starts at 38% and climbs up to 55%
                 const hazardChance = Math.min(0.38 + (lvl - 1) * 0.038, 0.55);
                 const isHazard = Math.random() < hazardChance;
                 const margin = 38;
                 const spawnX = margin + Math.random() * (canvasWidth - margin * 2);
 
-                // Faster fall speed with stronger level acceleration
                 const baseSpeed = 320 + (lvl - 1) * 44 + Math.random() * 65;
-                // Zigzag sway right from Level 1
                 const swayAmp = Math.random() < 0.65 ? (22 + lvl * 8) : 0;
                 const swayFreq = 2.8 + Math.random() * 1.8;
 
@@ -1048,7 +1152,6 @@
                         rotSpeed: (Math.random() - 0.5) * 2.5
                     });
 
-                    // Paired bait hazard near high-value dishes right from Level 1
                     if ((food.id === 'biryani' || food.id === 'setmenu') && Math.random() < 0.65) {
                         const offsetDir = spawnX > canvasWidth / 2 ? -66 : 66;
                         const baitX = Math.max(30, Math.min(canvasWidth - 30, spawnX + offsetDir));
@@ -1071,13 +1174,11 @@
                     }
                 }
             } else {
-                // RUNNER MODE SPAWNING (Faster scroll & tighter obstacles)
                 const runSpeed = 365 + (lvl - 1) * 42;
                 const groundY = canvasHeight - 75;
                 const spawnObstacle = Math.random() < 0.65;
 
                 if (spawnObstacle) {
-                    // Flying crows appear immediately from Level 1 to force jump precision
                     const useFlying = Math.random() < Math.min(0.32 + lvl * 0.04, 0.52);
                     const pool = useFlying
                         ? RUNNER_OBSTACLES.filter(o => o.flying)
@@ -1096,7 +1197,6 @@
                         vx: -runSpeed
                     });
 
-                    // Place food either high (requiring double jump over ground obstacle) or low (under flying crow)
                     if (Math.random() < 0.72) {
                         const food = pickWeightedFood();
                         const foodY = obs.flying ? groundY - 18 : groundY - 96;
@@ -1175,7 +1275,6 @@
                 player.invulnerableTimer -= dt;
             }
 
-            // Faster spawn rhythm so multiple items fall simultaneously
             gameState.spawnTimer -= dt;
             if (gameState.spawnTimer <= 0) {
                 spawnEntity();
@@ -1196,7 +1295,6 @@
                 const runSpeed = 365 + (gameState.difficultyLevel - 1) * 42;
                 gameState.roadOffset = (gameState.roadOffset + runSpeed * dt) % 48;
 
-                // Slow passive survival distance score (+1 pt per ~1.2 seconds)
                 gameState.distanceAccumulator += dt * 0.85;
                 if (gameState.distanceAccumulator >= 1) {
                     const whole = Math.floor(gameState.distanceAccumulator);
@@ -1218,7 +1316,6 @@
                 }
             }
 
-            // Update Entities & Check Collisions
             for (let i = gameState.entities.length - 1; i >= 0; i--) {
                 const ent = gameState.entities[i];
 
@@ -1240,10 +1337,10 @@
                         
                         handleCollision(ent);
                         gameState.entities.splice(i, 1);
+                        if (!gameState.running) return;
                         continue;
                     }
 
-                    // Missed off bottom: dropping ANY food resets combo, dropping Set Menu costs 1 life!
                     if (ent.y - ent.radius > canvasHeight) {
                         if (ent.type === 'food') {
                             if (gameState.combo > 0) {
@@ -1279,6 +1376,7 @@
                         
                         handleCollision(ent);
                         gameState.entities.splice(i, 1);
+                        if (!gameState.running) return;
                         continue;
                     }
 
@@ -1309,7 +1407,6 @@
         function handleCollision(ent) {
             if (ent.type === 'food') {
                 gameState.combo++;
-                // Harder combo threshold: 7 consecutive catches for 1.5x, 15 for 2x
                 gameState.multiplier = gameState.combo >= 15 ? 2 : (gameState.combo >= 7 ? 1.5 : 1);
                 const gained = Math.round(ent.foodData.points * gameState.multiplier);
                 gameState.score += gained;
@@ -1395,7 +1492,6 @@
         function render() {
             ctx.clearRect(0, 0, canvasWidth, canvasHeight);
 
-            // Rich Brand Plum Gradient Backdrop
             const bgGrad = ctx.createLinearGradient(0, 0, 0, canvasHeight);
             bgGrad.addColorStop(0, '#4A154B');
             bgGrad.addColorStop(0.55, '#320D3B');
@@ -1403,7 +1499,6 @@
             ctx.fillStyle = bgGrad;
             ctx.fillRect(0, 0, canvasWidth, canvasHeight);
 
-            // Subtle Watermark Branding in Center Canvas
             ctx.save();
             ctx.globalAlpha = 0.06;
             ctx.fillStyle = '#FFD166';
@@ -1414,7 +1509,6 @@
             ctx.fillText("FARMGATE • NAKHALPARA", canvasWidth / 2, canvasHeight * 0.53);
             ctx.restore();
 
-            // Floating Golden Kitchen Embers
             gameState.bgStars.forEach(s => {
                 ctx.fillStyle = `rgba(255, 209, 102, ${s.alpha})`;
                 ctx.beginPath();
@@ -1422,14 +1516,11 @@
                 ctx.fill();
             });
 
-            // Mode-specific Ground / Stage
             if (selectedMode === 'runner') {
                 const groundY = canvasHeight - 75;
-                // Dhaka Street / Kitchen Counter Track
                 ctx.fillStyle = '#180524';
                 ctx.fillRect(0, groundY + 14, canvasWidth, 65);
 
-                // Glowing Gold Track Line
                 ctx.strokeStyle = '#F5A623';
                 ctx.lineWidth = 3;
                 ctx.beginPath();
@@ -1437,7 +1528,6 @@
                 ctx.lineTo(canvasWidth, groundY + 14);
                 ctx.stroke();
 
-                // Moving Dashed Road Lines
                 ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
                 ctx.lineWidth = 3;
                 for (let x = -gameState.roadOffset; x < canvasWidth; x += 48) {
@@ -1448,7 +1538,6 @@
                 }
             }
 
-            // Draw Entities (Foods & Hazards)
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
             gameState.entities.forEach(ent => {
@@ -1456,7 +1545,6 @@
                 ctx.translate(ent.x, ent.y);
 
                 if (selectedMode === 'catcher') {
-                    // Crisp circular badge behind falling food/hazards so icons pop clearly
                     const badgeRadius = ent.type === 'food' ? 25 : 23;
                     ctx.beginPath();
                     ctx.arc(0, 0, badgeRadius, 0, Math.PI * 2);
@@ -1477,7 +1565,6 @@
                     ctx.font = '36px Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif';
                     ctx.fillText(ent.emoji, 0, 2);
                 } else {
-                    // Clean, direct runner obstacles & collectibles with soft ground shadow/glow
                     if (ent.type === 'food') {
                         ctx.shadowColor = '#FFD166';
                         ctx.shadowBlur = 12;
@@ -1493,7 +1580,6 @@
                 ctx.restore();
             });
 
-            // Draw Player Character
             ctx.save();
             if (player.invulnerableTimer > 0 && Math.floor(player.invulnerableTimer * 16) % 2 === 0) {
                 ctx.globalAlpha = 0.45;
@@ -1506,7 +1592,6 @@
             }
             ctx.restore();
 
-            // Draw Particles
             gameState.particles.forEach(p => {
                 ctx.save();
                 ctx.globalAlpha = p.alpha;
@@ -1517,7 +1602,6 @@
                 ctx.restore();
             });
 
-            // Draw Floating Score Texts
             gameState.floatingTexts.forEach(ft => {
                 ctx.save();
                 ctx.globalAlpha = ft.alpha;
@@ -1531,19 +1615,16 @@
             });
         }
 
-        // Custom Drawn Signature Flaming Pan (Matches Aribah's Logo)
         function drawFlamingFryingPan(x, y, width) {
             ctx.save();
             ctx.translate(x, y);
 
-            // Underneath Sizzle Flame Glow
             const flicker = Math.sin(performance.now() * 0.02) * 3;
             ctx.fillStyle = '#FF5722';
             ctx.beginPath();
             ctx.ellipse(0, 14, width * 0.36 + flicker, 7, 0, 0, Math.PI * 2);
             ctx.fill();
 
-            // Pan Handle on Right
             ctx.fillStyle = '#F5A623';
             ctx.strokeStyle = '#9A5B04';
             ctx.lineWidth = 2;
@@ -1552,7 +1633,6 @@
             ctx.fill();
             ctx.stroke();
 
-            // Pan Bowl
             const bowlGrad = ctx.createLinearGradient(0, -10, 0, 16);
             bowlGrad.addColorStop(0, '#FFD166');
             bowlGrad.addColorStop(0.5, '#F5A623');
@@ -1568,7 +1648,6 @@
             ctx.fill();
             ctx.stroke();
 
-            // Inner Rim Highlight
             ctx.fillStyle = '#5C2D06';
             ctx.beginPath();
             ctx.ellipse(0, -6, width * 0.48, 5, 0, 0, Math.PI * 2);
@@ -1577,12 +1656,10 @@
             ctx.restore();
         }
 
-        // Custom Drawn Delivery Rider / Chef on Scooter
         function drawDeliveryRider(x, y) {
             ctx.save();
             ctx.translate(x, y);
 
-            // Delivery Box on Back (Brand Plum & Gold)
             ctx.fillStyle = '#4A154B';
             ctx.strokeStyle = '#FFD166';
             ctx.lineWidth = 2;
@@ -1591,17 +1668,14 @@
             ctx.fill();
             ctx.stroke();
 
-            // Tiny Gold Flame Icon on Delivery Box
             ctx.fillStyle = '#F5A623';
             ctx.beginPath();
             ctx.arc(-13, -24, 4, 0, Math.PI * 2);
             ctx.fill();
 
-            // Rider Emoji + Scooter
             ctx.font = '38px Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif';
             ctx.textAlign = 'center';
             ctx.textBaseline = 'bottom';
-            // Flip scooter horizontally so it faces right
             ctx.scale(-1, 1);
             ctx.fillText('🛵', -4, 14);
 
@@ -1620,7 +1694,7 @@
             animationFrameId = requestAnimationFrame(gameLoop);
         }
 
-        // --- 11. GAME OVER, 24H LOCK RECORDING & SMS-ONLY REWARD DISPATCH ---
+        // --- 11. GAME OVER, SMART COUPON LOCK & LEADERBOARD UPDATE ---
         function getDiscountTier(score) {
             if (score >= 300) return { percent: 15, prefix: 'ARIBAH15', badgeClass: 'bg-yellow-400 text-purple-950' };
             if (score >= 200) return { percent: 10, prefix: 'ARIBAH10', badgeClass: 'bg-orange-500 text-white' };
@@ -1634,7 +1708,7 @@
 
             const score = gameState.score;
 
-            // Record play count in current 24-hour window (up to 2 plays allowed)
+            // Record play count in current 24-hour window (up to 2 base plays, plus 1 bonus play via share)
             const firstPlayTs = parseInt(localStorage.getItem(STORAGE_KEYS.LAST_PLAYED_TS) || '0', 10);
             const prevCount = parseInt(localStorage.getItem(STORAGE_KEYS.PLAY_COUNT_24H) || '0', 10);
             if (!firstPlayTs || (Date.now() - firstPlayTs >= COOLDOWN_MS)) {
@@ -1658,16 +1732,29 @@
             const smsSentBox = document.getElementById('sms-sent-box');
             const tryAgainBox = document.getElementById('try-again-box');
             const secondChanceBtn = document.getElementById('btn-play-second-chance');
+            const shareThirdChanceBtn = document.getElementById('btn-share-third-chance');
+            const claimWarningEl = document.getElementById('claim-lock-warning');
 
             claimBox.classList.add('hidden');
             smsSentBox.classList.add('hidden');
             tryAgainBox.classList.add('hidden');
+            secondChanceBtn.classList.add('hidden');
+            shareThirdChanceBtn.classList.add('hidden');
             document.getElementById('form-error-msg').classList.add('hidden');
 
+            // Case 1: Normal 2nd chance still available
             if (statusAfterPlay.remainingPlays > 0) {
                 secondChanceBtn.classList.remove('hidden');
+                secondChanceBtn.textContent = tier
+                    ? '🔄 কুপন বাদ দিয়ে ২য় বার খেলুন (১টি সুযোগ বাকি)'
+                    : '🔄 ২য় ও শেষবার খেলুন (১টি সুযোগ বাকি)';
+                if (claimWarningEl) claimWarningEl.classList.remove('hidden');
             } else {
-                secondChanceBtn.classList.add('hidden');
+                if (claimWarningEl) claimWarningEl.classList.add('hidden');
+                // Case 2: Both 2 plays finished, NO coupon won/claimed, and Share Bonus not yet used -> Offer 3rd Chance via Share!
+                if (!tier && !statusAfterPlay.couponClaimed && !statusAfterPlay.shareBonusUsed) {
+                    shareThirdChanceBtn.classList.remove('hidden');
+                }
             }
 
             if (tier) {
@@ -1692,8 +1779,10 @@
                 const subtextEl = document.getElementById('try-again-subtext');
                 if (statusAfterPlay.remainingPlays > 0) {
                     subtextEl.innerHTML = `চিন্তা নেই! আপনার এখনো <strong>১টি বোনাস সুযোগ</strong> বাকি আছে। নিচের বাটনে চেপে আবার খেলুন!`;
+                } else if (!statusAfterPlay.shareBonusUsed) {
+                    subtextEl.innerHTML = `আপনার ২টি সুযোগ শেষ হয়েছে! তবে নিচের বাটনে চেপে <strong>বন্ধুদের শেয়ার করলেই ৩য় বোনাস সুযোগ</strong> আনলক হয়ে যাবে!`;
                 } else {
-                    subtextEl.innerHTML = `আপনার আজকের ২টি সুযোগই সম্পন্ন হয়েছে। আগামীকাল আবার চেষ্টা করুন!`;
+                    subtextEl.innerHTML = `আপনার আজকের সব সুযোগই সম্পন্ন হয়েছে। আগামীকাল আবার চেষ্টা করুন!`;
                 }
                 tryAgainBox.classList.remove('hidden');
             }
@@ -1726,8 +1815,18 @@
             const randomDigits = Math.floor(1000 + Math.random() * 9000);
             const generatedCode = `${tier.prefix}-${randomDigits}`;
 
-            // Short crisp animation delay before revealing the coupon ticket
-            await new Promise(resolve => setTimeout(resolve, 450));
+            await new Promise(resolve => setTimeout(resolve, 400));
+
+            // Lock 24h plays immediately because customer claimed their coupon!
+            localStorage.setItem(STORAGE_KEYS.COUPON_CLAIMED_24H, 'true');
+            localStorage.setItem(STORAGE_KEYS.SAVED_COUPON_OBJ, JSON.stringify({
+                code: generatedCode,
+                discount: `${tier.percent}%`,
+                name: nameInput
+            }));
+
+            // Update Live Leaderboard with player's real name & score
+            updateLeaderboardEntry(nameInput, gameState.score);
 
             // Save Lead to localStorage for Restaurant Owner CSV Export
             saveCustomerLead({
@@ -1745,7 +1844,9 @@
             sendBtn.disabled = false;
             sendBtn.innerHTML = `<span>🎟️ কুপন কোড আনলক করুন</span>`;
 
-            // Reveal the Instant Coupon Ticket directly on screen
+            // Hide the 2nd chance button since coupon has now been redeemed!
+            document.getElementById('btn-play-second-chance').classList.add('hidden');
+
             document.getElementById('coupon-holder-name').textContent = nameInput;
             document.getElementById('sms-target-phone').textContent = phoneInput;
             document.getElementById('sms-discount-badge').textContent = `${tier.percent}% OFF`;
@@ -1822,6 +1923,9 @@
         function resetDeviceCooldown() {
             localStorage.removeItem(STORAGE_KEYS.LAST_PLAYED_TS);
             localStorage.removeItem(STORAGE_KEYS.PLAY_COUNT_24H);
+            localStorage.removeItem(STORAGE_KEYS.SHARE_BONUS_USED_24H);
+            localStorage.removeItem(STORAGE_KEYS.COUPON_CLAIMED_24H);
+            localStorage.removeItem(STORAGE_KEYS.SAVED_COUPON_OBJ);
             localStorage.removeItem(STORAGE_KEYS.LAST_SCORE);
             closeAdminModal();
             showScreen('screen-start');
@@ -1864,7 +1968,6 @@
             document.body.removeChild(link);
         }
 
-        // Initialize lock state on page load
         window.addEventListener('DOMContentLoaded', () => {
             getDeviceFingerprint();
             refreshHomeLockState();
